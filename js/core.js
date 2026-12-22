@@ -1,7 +1,7 @@
 // PC QUEST web core: pure game logic, no DOM/network dependencies.
 // Ported from core/simulation.py, core/deduction.py and core/save_manager.py.
 
-export const APP_VERSION = "0.1.0";
+export const APP_VERSION = "0.2.0";
 export const SAVE_VERSION = 1;
 // The desktop prototype starts at 0 coins while every complete repair costs
 // coins, which makes the first case impossible to finish. The web build gives
@@ -203,6 +203,7 @@ export class VirtualPC {
     this.revealed = false;
     this.reboot_count = 0;
     this.last_reboot_info = {};
+    this.simulated_actions = [];
   }
 
   get disk_free_mb() {
@@ -470,6 +471,12 @@ export class VirtualPC {
 
   applyStep(op, target = null) {
     switch (op) {
+      case "record_simulated_action": {
+        const actionId = String(target ?? "");
+        if (!actionId) return [false, "虚拟维修步骤缺少操作 ID"];
+        if (!this.simulated_actions.includes(actionId)) this.simulated_actions.push(actionId);
+        return [true, `已记录模拟维修步骤：${actionId}`];
+      }
       case "end_process":
         return this.endProcess(target);
       case "disable_startup":
@@ -572,6 +579,12 @@ export class VirtualPC {
 
   evaluateCheck(check) {
     const type = check.type;
+    if (type === "case_steps_complete") {
+      const missing = (check.steps || []).filter((stepId) => !this.simulated_actions.includes(stepId));
+      return missing.length
+        ? [false, `还有 ${missing.length} 个虚拟维修步骤未完成`]
+        : [true, "本关虚拟维修步骤已全部完成"];
+    }
     if (type === "process_absent") {
       const name = check.process;
       const alive = this.processes.find((p) => p.alive && p.name === name);
@@ -820,6 +833,14 @@ export class CaseSession {
     }
     const repair = this.repair(repairId);
     if (!repair) return { ok: false, message: "未找到该维修方案。" };
+    const missingEvidence = (repair.required_evidence || []).filter((id) => !this.isClueCollected(id));
+    if (missingEvidence.length) {
+      return {
+        ok: false,
+        missingEvidence,
+        message: `证据不足：请先收集 ${missingEvidence.length} 条维修所需线索。`,
+      };
+    }
     const cost = parseInt(repair.cost_coins || 0, 10) || 0;
     if (cost > playerCoins) return { ok: false, message: `金币不足：该方案需要 ${cost} 金币。` };
     if (!this.repairToolOk(repair)) {
@@ -1027,7 +1048,7 @@ export function defaultSave() {
     save_version: SAVE_VERSION,
     app_version: APP_VERSION,
     settings: deepClone(DEFAULT_SETTINGS),
-    player: { level: 1, xp: 0, coins: STARTING_COINS, total_stars: 0, unlocked_tools: [] },
+    player: { level: 1, xp: 0, coins: STARTING_COINS, total_stars: 0, unlocked_tools: [], badges: [] },
     progress: { current_case: null, cases: {} },
     stats: { total_mistakes: 0, total_play_seconds: 0 },
   };
@@ -1101,6 +1122,8 @@ export function normalizeSave(raw, cases = null) {
     if (typeof tool === "string" && tool && !seen.includes(tool)) seen.push(tool);
   }
   data.player.unlocked_tools = seen;
+  if (!Array.isArray(data.player.badges)) data.player.badges = [];
+  data.player.badges = [...new Set(data.player.badges.filter((badge) => typeof badge === "string" && badge.trim()))];
 
   if (!isObject(data.progress)) data.progress = { current_case: null, cases: {} };
   if (typeof data.progress.current_case !== "string" || !data.progress.current_case) {
@@ -1150,9 +1173,9 @@ export function normalizeSave(raw, cases = null) {
 
 export function isCaseUnlocked(caseData, save, initialTools = []) {
   const entries = save?.progress?.cases || {};
-  if (caseData.requires_case) {
-    if (!entries[caseData.requires_case]?.cleared) return [false, "需先通关前置案件"];
-  }
+  const requirements = [...new Set([caseData.requires_case, ...(caseData.requires_cases || [])].filter(Boolean))];
+  const missingCase = requirements.find((id) => !entries[id]?.cleared);
+  if (missingCase) return [false, `需先通关前置案件 ${missingCase}`];
   const earned = new Set([
     ...(save?.player?.unlocked_tools || []),
     ...(initialTools || []),
@@ -1202,9 +1225,13 @@ export function recordCaseCompletion(save, caseData, settlement) {
 
   const reward = caseData.reward || {};
   const baseCoins = parseInt(reward.coins || 0, 10) || 0;
+  const clearBonus = parseInt(reward.first_clear_bonus || 0, 10) || 0;
   const baseXp = parseInt(reward.xp || 0, 10) || 0;
-  const coinsGain = firstClear ? baseCoins : Math.round(baseCoins * 0.3);
+  const coinsGain = firstClear ? baseCoins + clearBonus : Math.round(baseCoins * 0.3);
   const xpGain = firstClear ? baseXp : Math.round(baseXp * 0.2);
+  const badge = typeof reward.badge === "string" ? reward.badge.trim() : "";
+  if (!Array.isArray(player.badges)) player.badges = [];
+  if (firstClear && badge && !player.badges.includes(badge)) player.badges.push(badge);
 
   const newTools = [];
   if (!Array.isArray(player.unlocked_tools)) player.unlocked_tools = [];
@@ -1254,6 +1281,8 @@ export function recordCaseCompletion(save, caseData, settlement) {
     levelAfter: level,
     levelsGained: level - levelBefore,
     unlockedTools: newTools,
+    badge: firstClear ? badge : "",
+    firstClearBonus: firstClear ? clearBonus : 0,
     stars: entry.stars,
     starsImproved,
   };

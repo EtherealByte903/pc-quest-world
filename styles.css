@@ -3341,5 +3341,176 @@ a {
 @media(min-width:901px) and (max-height:790px){.guild-bar{min-height:64px;padding-block:8px}.expedition{padding:14px;gap:14px}.vista{height:20vh}.log-body{gap:12px;padding-block:16px}.guild-foot{min-height:44px}.job-slip{padding:12px}.job-heading{padding-top:14px}.story{line-height:1.65}.payout{margin-top:9px}}
 @media(max-width:1100px){.guild-profile small{display:none}.guild-bar button span{display:none}.guild-bar button{min-width:42px}.guild-bar nav{gap:4px}}
 @media(max-width:900px){.atlas{height:auto;min-height:100dvh}.guild-bar{min-height:58px;padding:6px 14px;gap:15px}.guild-profile{display:none}.expedition{display:flex;flex-direction:column;gap:14px;padding:12px}.atlas-chart{aspect-ratio:1.42;flex:none;width:100%}.logbook{overflow:visible}.vista{display:none}.log-body{gap:12px;padding:18px}.atlas .map-return{display:block;min-height:42px;color:#e8d2a9;font-size:14px}.guild-foot{margin:0 18px}.guild-totals{font-size:15px;gap:12px}.crest{width:35px;height:38px}.quest-brand{gap:7px}.guild-bar nav{padding-left:8px}}
-@media(max-width:620px){.guild-bar{gap:5px;padding-inline:10px}.quest-brand{font-size:clamp(16px,4.6vw,23px)}.guild-bar button{min-width:40px;min-height:44px}.guild-bar nav{gap:0;border:0;padding:0}.guild-totals{font-size:14px;gap:8px}.guild-totals span{gap:4px}.guild-totals span:last-child{display:none}.crest{width:30px;height:34px}.expedition{padding:10px;gap:12px}.atlas-chart{aspect-ratio: .765;max-height:645px;min-height:408px}.atlas .atlas-place{width:42%;height:26%;left:var(--mx);top:var(--my)}.atlas-place[data-id] .island{top:0;height:100%;object-fit:contain}.atlas-place[data-id=network] .island,.atlas-place[data-id=forest] .island{width:87%;left:6.5%;object-fit:fill}.atlas-scroll{font-size:clamp(12px,3.6cqw,18px);letter-spacing:0;padding:.28em .54em;top:92%;border-width:1.5px}.atlas-scroll::before,.atlas-scroll::after{width:.66em}.sea-path.wide{display:none}.sea-path.narrow{display:block}.ink-title{left:50%;transform:translateX(-50%);top:3.1%;white-space:nowrap}.ink-title h1{font-size:clamp(21px,6.2cqw,29px);letter-spacing:.16em;margin:0}.ink-title span{display:none}.rose{top:3%;right:5%;width:10%}.gilt-edge{inset:5px}.log-body{padding:16px}.log-body .story{font-size:14px;line-height:1.65}.place-title h2{font-size:23px}.atlas-detail{scroll-margin:10px}.logbook{padding-bottom:env(safe-area-inset-bottom)}.archive-region-head{flex-wrap:wrap}.archive-regions{grid-template-columns:1fr}.world-level-top{flex-wrap:wrap}}
+@media(max-width:620px){.guild-bar{gap:5px;padding-inline:10px}.quest-brand{font-size:clamp(16px,4.6vw,23px)}.guild-bar button{min-width:40px;min-height:44px}.guild-bar nav{gap:0;border:0;padding:0}.guild-totals{font-size:14px;gap:8px}.guild-totals span{gap:4px}.guild-totals span:last-child{display:none}.crest{width:30px;height:34px}.expedition{padding:10px;gap:12px}.atlas-chart{aspect-ratio: .765;max-height:645px;min-height:408px}.atlas .atlas-place{width:42%;height:26%;left:var(--mx);top:var(--my)}.atlas-place[data-id] .island{top:0;height:100%;object-fit:contain}.atlas-place[data-id=network] .island,.atlas-place[data-id=forest] .island{width:87%;left:6.5%;object-fit:fill}.atlas-scroll{max-width:calc(100% - 8px);font-size:clamp(11px,3.2cqw,14px);line-height:1.2;letter-spacing:0;padding:.28em .32em;white-space:normal;text-align:center;top:92%;border-width:1.5px}.atlas-scroll::before,.atlas-scroll::after{width:.66em}.sea-path.wide{display:none}.sea-path.narrow{display:block}.ink-title{left:50%;transform:translateX(-50%);top:3.1%;white-space:nowrap}.ink-title h1{font-size:clamp(21px,6.2cqw,29px);letter-spacing:.16em;margin:0}.ink-title span{display:none}.rose{top:3%;right:5%;width:10%}.gilt-edge{inset:5px}.log-body{padding:16px}.log-body .story{font-size:14px;line-height:1.65}.place-title h2{font-size:23px}.atlas-detail{scroll-margin:10px}.logbook{padding-bottom:env(safe-area-inset-bottom)}.archive-region-head{flex-wrap:wrap}.archive-regions{grid-template-columns:1fr}.world-level-top{flex-wrap:wrap}}
 @media(max-width:355px){.guild-totals{display:none}.guild-bar nav{margin-left:auto}.crest{width:27px}.atlas-scroll{font-size:11.5px}.atlas-scroll::before,.atlas-scroll::after{width:6px}}
+
+
+/* Shared repair-catalog content used by every imported case. */
+.catalog-clue-workspace {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(7, 20, 29, 0.76);
+}
+
+.catalog-clue-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.catalog-clue-heading h3 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.catalog-clue-heading p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.catalog-clue-heading > span {
+  flex: none;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.catalog-clue-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 9px;
+  max-height: 360px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.catalog-clue-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(13, 30, 42, 0.72);
+}
+
+.catalog-clue-card.collected {
+  border-color: rgba(140, 247, 168, 0.3);
+  background: rgba(18, 44, 39, 0.58);
+}
+
+.catalog-clue-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.catalog-clue-card-head strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.catalog-clue-card-head span {
+  flex: none;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.catalog-clue-card.collected .catalog-clue-card-head span {
+  color: var(--green);
+}
+
+.catalog-clue-source {
+  margin-top: 5px;
+  color: var(--cyan);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.catalog-clue-card p {
+  margin: 8px 0 10px;
+  color: #c5d5df;
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.catalog-clue-card > button {
+  width: 100%;
+  min-height: 44px;
+  white-space: normal;
+}
+
+.catalog-lesson-review {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--panel-soft);
+}
+
+.catalog-lesson-review h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.catalog-lesson-review h3 {
+  margin: 14px 0 6px;
+  font-size: 13px;
+}
+
+.catalog-lesson-review ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: #d2e1e9;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.catalog-real-world-note {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+@media (max-width: 980px) {
+  .catalog-clue-list {
+    grid-template-columns: 1fr;
+    max-height: min(42dvh, 360px);
+  }
+}
+
+@media (max-width: 620px) {
+  .catalog-clue-workspace {
+    padding: 11px;
+  }
+
+  .catalog-clue-heading {
+    gap: 8px;
+  }
+
+  .catalog-clue-heading p {
+    font-size: 11.5px;
+  }
+
+  .catalog-clue-card {
+    padding: 10px;
+  }
+
+  .catalog-clue-card p,
+  .catalog-lesson-review ul {
+    font-size: 12px;
+  }
+}

@@ -32,7 +32,7 @@ export const WORLD_REGIONS = [
     theme: "hardware",
     accent: "#ffb44f",
     x: 50, y: 18, mapWidth: 29, mapHeight: 31,
-    mobileX: 75, mobileY: 22,
+    mobileX: 68, mobileY: 22,
     difficulty: 2,
     tagline: "蓝屏 · 硬件告警",
     description:
@@ -62,7 +62,7 @@ export const WORLD_REGIONS = [
     theme: "maze",
     accent: "#b18cff",
     x: 50, y: 51, mapWidth: 26, mapHeight: 31,
-    mobileX: 75, mobileY: 51,
+    mobileX: 68, mobileY: 51,
     difficulty: 4,
     tagline: "弹窗 · 顽固软件",
     description:
@@ -92,28 +92,53 @@ export const WORLD_REGIONS = [
     theme: "trial",
     accent: "#ffd15c",
     x: 23, y: 77, mapWidth: 33, mapHeight: 34,
-    mobileX: 75, mobileY: 80,
+    mobileX: 68, mobileY: 80,
     difficulty: 5,
     tagline: "修复者之冠",
     description:
       "故障群岛最深处的试炼场。只有集齐全部维修技艺的修复师，才能唤醒沉睡的巨龙，赢得修复者之冠。",
-    unlockCondition: {
-      type: "all_cases",
-      text: "通关全部五个区域后解锁",
-      afterText: "前置条件已完成，终极试炼正在铸造中",
-    },
-    levels: [
-      {
-        id: "final_trial",
-        title: "修复者之冠",
-        icon: "🐉",
-        comingSoon: true,
-        difficulty: 5,
-        unlockText: "终局内容制作中，敬请期待",
-      },
-    ],
+    unlockText: "完成病毒黑暗之城的主线关卡后解锁",
+    levels: [],
   },
 ];
+
+const CATALOG_REGION_TO_WORLD = {
+  system_forest: "forest",
+  hardware_city: "hardware",
+  network_ocean: "network",
+  software_maze: "software",
+  virus_castle: "virus",
+  final_trial: "trial",
+};
+
+const LEGACY_CASES_BY_REGION = {
+  forest: ["case_01"],
+  hardware: ["case_03"],
+  network: ["case_04"],
+  software: ["case_02"],
+  virus: ["case_05"],
+  trial: [],
+};
+
+export function configureWorldCatalog(catalogRegions, catalogCases, legacyCases = []) {
+  const regionsById = new Map((catalogRegions || []).map((region) => [region.id, region]));
+  const casesById = new Map((catalogCases || []).map((caseData) => [caseData.id, caseData]));
+  for (const region of WORLD_REGIONS) {
+    const catalogRegionId = Object.keys(CATALOG_REGION_TO_WORLD).find(
+      (id) => CATALOG_REGION_TO_WORLD[id] === region.id,
+    );
+    const catalogRegion = regionsById.get(catalogRegionId);
+    const catalogLevels = catalogRegion
+      ? (catalogRegion.case_ids || []).filter((id) => casesById.has(id)).map((caseId) => ({ caseId }))
+      : [];
+    const legacyLevels = (LEGACY_CASES_BY_REGION[region.id] || [])
+      .filter((id) => legacyCases.some((caseData) => caseData.id === id))
+      .map((caseId) => ({ caseId, classic: true }));
+    region.catalogRegionId = catalogRegionId || null;
+    region.levels = [...catalogLevels, ...legacyLevels];
+  }
+  return WORLD_REGIONS;
+}
 
 export const WORLD_ROUTE = ["forest", "hardware", "network", "software", "virus", "trial"];
 

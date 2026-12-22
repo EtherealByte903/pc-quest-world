@@ -15,11 +15,13 @@ import {
   xpToNext,
 } from "./core.js";
 import { AudioManager } from "./audio.js";
+import { adaptCatalog } from "./catalog.js";
 import { esc, fmtTime, starsHTML, toast, showModal, confirmDialog } from "./ui.js";
 import {
   WORLD,
   WORLD_REGIONS,
   WORLD_ROUTE,
+  configureWorldCatalog,
   regionById,
   regionForCase,
 } from "./world.js";
@@ -29,7 +31,12 @@ const APPS = [
   { id: "task_manager", title: "任务管理器", icon: "📊" },
   { id: "file_explorer", title: "文件资源管理器", icon: "📁" },
   { id: "system_settings", title: "系统设置", icon: "⚙️" },
-  { id: "event_log", title: "事件日志", icon: "🖥️" },
+  { id: "event_log", title: "系统日志", icon: "🖥️" },
+  { id: "device_manager", title: "设备管理器", icon: "🧩" },
+  { id: "disk_management", title: "磁盘管理", icon: "💽" },
+  { id: "network_settings", title: "网络设置", icon: "🌐" },
+  { id: "software_manager", title: "软件管理", icon: "🗂️" },
+  { id: "security_center", title: "安全中心", icon: "🛡️" },
   { id: "terminal", title: "命令终端", icon: "⌨️" },
   { id: "verify_center", title: "验证与结算", icon: "✅" },
 ];
@@ -157,6 +164,17 @@ function describeUnlockReason(c, fallback) {
     const previous = caseById(c.requires_case);
     return `需先通关「${previous?.title || c.requires_case}」`;
   }
+  const missingRegion = (c?.catalog?.required_region_ids || []).find((regionId) => {
+    const region = WORLD_REGIONS.find((item) => item.catalogRegionId === regionId);
+    if (!region) return true;
+    return !(region.levels || [])
+      .filter((level) => level.caseId && caseById(level.caseId)?.catalog?.region_id === regionId)
+      .every((level) => Boolean(state.save.progress.cases[level.caseId]?.cleared));
+  });
+  if (missingRegion) {
+    const region = WORLD_REGIONS.find((item) => item.catalogRegionId === missingRegion);
+    return `需先通关「${region?.name || missingRegion}」`;
+  }
   const missing = (c?.required_tools || []).filter((id) => !toolsUnlocked(id));
   if (missing.length) return `需要工具：${missing.map((id) => toolName(id)).join("、")}`;
   return fallback || "尚未解锁";
@@ -195,8 +213,10 @@ function regionView(region, clearedCases, totalCases) {
     })
     .filter(Boolean);
   const caseLevels = levels.filter((level) => level.kind === "case");
-  const allCleared = caseLevels.length > 0 && caseLevels.every((level) => level.status === "cleared");
-  const anyAvailable = caseLevels.some((level) => level.status === "available");
+  const catalogLevels = caseLevels.filter((level) => level.caseData.catalog?.region_id === region.catalogRegionId);
+  const progressionLevels = catalogLevels.length ? catalogLevels : caseLevels;
+  const allCleared = progressionLevels.length > 0 && progressionLevels.every((level) => level.status === "cleared");
+  const anyAvailable = progressionLevels.some((level) => level.status === "available");
   const allGameCleared = totalCases > 0 && clearedCases >= totalCases;
   let status = "locked";
   let statusText = "尚未解锁";
@@ -234,9 +254,10 @@ function regionView(region, clearedCases, totalCases) {
     unlockReason,
     allCleared,
     allGameCleared,
-    clearedCount: caseLevels.filter((level) => level.status === "cleared").length,
-    caseCount: caseLevels.length,
-    nextCase: caseLevels.find((level) => level.status === "available")?.caseData || null,
+    clearedCount: progressionLevels.filter((level) => level.status === "cleared").length,
+    caseCount: progressionLevels.length,
+    classicCount: caseLevels.length - progressionLevels.length,
+    nextCase: progressionLevels.find((level) => level.status === "available")?.caseData || null,
   };
 }
 
@@ -829,6 +850,25 @@ function feedbackHTMLFor(kind) {
   return feedbackHTML(state.feedback[kind]);
 }
 
+function catalogClueWorkspaceHTML(appId) {
+  const caseData = state.caseData;
+  if (!caseData?.catalog?.region_id) return "";
+  const clues = (caseData.clues || []).filter((clue) => clue.app === appId);
+  const cards = clues.map((clue) => {
+    const collected = state.session?.isClueCollected(clue.id);
+    return `<article class="catalog-clue-card ${collected ? "collected" : ""}">
+      <div class="catalog-clue-card-head"><strong>${esc(clue.title || clue.id)}</strong><span>${collected ? "已记录" : "可调查"}</span></div>
+      <div class="catalog-clue-source">${esc(clue.source || "本关模拟资料")}</div>
+      <p>${esc(clue.text || "")}</p>
+      <button class="btn btn-small ${collected ? "btn-ghost" : "btn-soft"}" type="button" data-action="mark-clue" data-id="${esc(clue.id)}" ${collected ? "disabled" : ""} aria-pressed="${collected ? "true" : "false"}">${collected ? "线索已收集" : "记录这条线索"}</button>
+    </article>`;
+  }).join("");
+  return `<section class="catalog-clue-workspace" aria-label="本关模拟调查线索">
+    <div class="catalog-clue-heading"><div><h3>本关调查线索</h3><p>仅呈现游戏内模拟资料，收集后会进入证据板。</p></div><span>${clues.length} 条</span></div>
+    ${cards ? `<div class="catalog-clue-list">${cards}</div>` : `<div class="simulated-data-note">本案没有分配到此工具的线索。虚拟资料不会读取或修改真实电脑。</div>`}
+  </section>`;
+}
+
 function appWindowHTML() {
   const app = appMeta(state.activeApp);
   if (!isAppUnlocked(app.id)) return idleHTML();
@@ -866,8 +906,10 @@ function appWindowHTML() {
       sub = s.verification_passed ? "自检已通过，可提交结算" : s.repair_done ? "等待自检确认" : "查看系统健康与验收进度";
       break;
     default:
-      body = emptyStateHTML("▫", "未知应用");
+      body = `<div class="simulated-data-note">${esc(app.title)}仅显示本关配置的游戏模拟资料，不会连接真实 Windows 设备。</div>`;
+      sub = "本关虚拟调查工具";
   }
+  body += catalogClueWorkspaceHTML(app.id);
   return `<div class="app-window">
     <div class="window-titlebar">
       <div class="window-title-left"><div class="window-glyph">${esc((state.toolsById[app.id] && state.toolsById[app.id].icon) || app.icon)}</div><div><div class="window-title">${esc(app.title)}</div><div class="window-sub">${esc(sub)}</div></div></div>
@@ -1521,8 +1563,9 @@ function workOrderPanelHTML() {
     .map((rep) => {
       const cost = parseInt(rep.cost_coins || 0, 10) || 0;
       const missing = (rep.requires_tools || []).filter((t) => !s.unlockedTools.has(t));
+      const missingEvidence = (rep.required_evidence || []).filter((id) => !s.isClueCollected(id));
       const selected = state.selectedRepair === rep.id;
-      const disabled = s.verification_passed;
+      const disabled = s.verification_passed || missing.length > 0 || missingEvidence.length > 0;
       return `<button class="repair-card ${selected ? "selected" : ""}" type="button" data-action="repair-select" data-id="${esc(rep.id)}" ${disabled ? "disabled" : ""}>
         <div class="repair-title-row"><span class="repair-title">${esc(rep.name || rep.id)}</span><span class="repair-cost">${rep.risky ? "⚠ " : ""}${cost} 金币</span></div>
         ${rep.description ? `<div class="repair-desc">${esc(rep.description)}</div>` : ""}
@@ -1530,11 +1573,14 @@ function workOrderPanelHTML() {
         ${rep.risky ? `<div class="feedback warn" style="margin-top:6px">⚠ 高风险方案：可能导致数据丢失或系统不稳定。</div>` : ""}
         ${rep.warning ? `<div class="repair-desc">提示：${esc(rep.warning)}</div>` : ""}
         ${missing.length ? `<div class="repair-meta" style="color:var(--red)">需要工具：${esc(missing.map(toolName).join("、"))}（尚未解锁）</div>` : ""}
+        ${missingEvidence.length ? `<div class="repair-meta" style="color:var(--amber)">需先收集：${esc(missingEvidence.map((id) => s.clue(id)?.title || id).join("、"))}</div>` : ""}
       </button>`;
     })
     .join("");
   const chosen = state.selectedRepair ? s.repair(state.selectedRepair) : null;
-  const executeDisabled = !chosen || s.verification_passed;
+  const chosenMissingEvidence = chosen ? (chosen.required_evidence || []).some((id) => !s.isClueCollected(id)) : false;
+  const chosenMissingTools = chosen ? !s.repairToolOk(chosen) : false;
+  const executeDisabled = !chosen || s.verification_passed || chosenMissingEvidence || chosenMissingTools;
   const history = (s.repair_history || []).map((id) => s.repair(id)?.name || id);
   let choices = "";
   if (c.choices && c.choices.length) {
@@ -1589,6 +1635,11 @@ function settlementHTML() {
   const xpGain = record?.xp ?? 0;
   const levelAfter = record?.levelAfter ?? state.save.player.level;
   const newTools = (record?.unlockedTools || []).map(toolName);
+  const learning = caseData.catalog?.learning || {};
+  const lessonPoints = (learning.key_points || []).map((point) => `<li>${esc(point)}</li>`).join("");
+  const wrongActions = (caseData.catalog?.wrong_actions || []).map((item) => `<li><strong>${esc(item.name || item.id || "操作提醒")}</strong>${item.feedback ? `：${esc(item.feedback)}` : ""}</li>`).join("");
+  const realWorldNote = learning.real_world_note ? `<p class="catalog-real-world-note">${esc(learning.real_world_note)}</p>` : "";
+  const lessonReview = caseData.catalog ? `<section class="catalog-lesson-review"><h2>维修知识复盘</h2>${lessonPoints ? `<ul>${lessonPoints}</ul>` : ""}${wrongActions ? `<h3>操作提醒</h3><ul>${wrongActions}</ul>` : ""}${realWorldNote}</section>` : "";
   return `<div class="screen sub-screen"><div class="settle-wrap"><div class="settle-card">
     <div class="eyebrow">${esc(caseData.code || caseData.id)} · 案件结算</div>
     <div class="settle-stars">${starHtml}</div>
@@ -1611,6 +1662,7 @@ function settlementHTML() {
           </div>
           ${record?.levelsGained > 0 ? `<div class="feedback ok">升级！你已晋升为 ${esc(levelTitle(record.level))}。</div>` : ""}
           ${newTools.length ? `<div class="hint-strip" style="margin-top:8px">🔓 解锁工具：${esc(newTools.join("、"))}</div>` : ""}
+          ${record?.badge ? `<div class="feedback ok" style="margin-top:8px">获得称号：${esc(record.badge)}</div>` : ""}
           <div class="hint-strip" style="margin-top:8px">金币结算：${coinsBefore} − ${spent}（维修花费） + ${coinsGain}（通关奖励） = ${coinsAfter}</div>
         </div></div>
         <div class="settle-actions">
@@ -1619,6 +1671,7 @@ function settlementHTML() {
           <button class="btn btn-ghost btn-block" type="button" data-action="settle-cases">返回关卡档案</button>
         </div>
       </div>
+      ${lessonReview}
     </div>
   </div></div></div>`;
 }
@@ -2248,13 +2301,32 @@ async function boot() {
       const response = await fetch(`./data/${name}.json`);
       if (!response.ok) throw new Error(`游戏资料加载失败（${response.status}）`);
       const payload = await response.json();
-      return Array.isArray(payload) ? payload : payload?.[name];
+      return name === 'catalog' ? payload : Array.isArray(payload) ? payload : payload?.[name];
     };
-    const [cases, tools] = await Promise.all([loadData('cases'), loadData('tools')]);
-    if (!Array.isArray(cases) || !cases.length || !Array.isArray(tools) || !tools.length) {
-      throw new Error('案件或工具数据格式不正确');
+    const [classicCases, tools, rawCatalog] = await Promise.all([
+      loadData('cases'),
+      loadData('tools'),
+      loadData('catalog'),
+    ]);
+    if (!Array.isArray(classicCases) || !classicCases.length || !Array.isArray(tools) || !tools.length) {
+      throw new Error('经典案件或工具数据格式不正确');
     }
-    state.cases = cases;
+    const catalog = adaptCatalog(rawCatalog);
+    const regionGateByClassicCase = {
+      case_03: "SF-015",
+      case_04: "HM-020",
+      case_02: "NM-018",
+      case_05: "SM-020",
+    };
+    const compatibleClassicCases = classicCases.map((caseData) => {
+      const gate = regionGateByClassicCase[caseData.id];
+      return gate ? { ...caseData, requires_cases: [...new Set([...(caseData.requires_cases || []), gate])] } : caseData;
+    });
+    const catalogIds = new Set(catalog.cases.map((caseData) => caseData.id));
+    const duplicate = compatibleClassicCases.find((caseData) => catalogIds.has(caseData.id));
+    if (duplicate) throw new Error(`案例 ID 与经典关卡重复：${duplicate.id}`);
+    state.cases = [...compatibleClassicCases, ...catalog.cases].sort((a, b) => (a.order || 0) - (b.order || 0));
+    configureWorldCatalog(catalog.regions, catalog.cases, compatibleClassicCases);
     state.tools = tools;
     state.toolsById = Object.fromEntries(state.tools.map((t) => [t.id, t]));
     state.initialTools = state.tools.filter((t) => t.initial).map((t) => t.id);

@@ -1,5 +1,5 @@
 /* PC QUEST web edition - minimal offline shell */
-const CACHE = "pc-quest-shell-v4";
+const CACHE = "pc-quest-shell-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -16,10 +16,12 @@ const ASSETS = [
   "./icon.svg",
   "./data/cases.json",
   "./data/tools.json",
+  "./data/catalog.json",
   "./js/core.js",
   "./js/ui.js",
   "./js/audio.js",
   "./js/world.js",
+  "./js/catalog.js",
   "./js/app.js",
 ];
 
