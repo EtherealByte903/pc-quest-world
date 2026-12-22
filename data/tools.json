@@ -1,0 +1,74 @@
+[
+  {
+    "id": "task_manager",
+    "name": "虚拟任务管理器",
+    "icon": "📊",
+    "description": "查看进程、PID、资源占用、签名与路径，结束异常进程；持久化程序会在重启后复活。",
+    "initial": true,
+    "unlock_hint": "初始自带"
+  },
+  {
+    "id": "file_explorer",
+    "name": "虚拟文件资源管理器",
+    "icon": "📁",
+    "description": "浏览多层目录、显示隐藏文件、预览文本 / 日志 / 邮件，并隔离、删除或备份文件。",
+    "initial": true,
+    "unlock_hint": "初始自带"
+  },
+  {
+    "id": "system_settings",
+    "name": "虚拟系统设置",
+    "icon": "⚙️",
+    "description": "查看启动项、计划任务、服务、代理 / DNS 与磁盘空间，支持禁用启动项、停止服务、清理缓存与重置网络。",
+    "initial": true,
+    "unlock_hint": "初始自带"
+  },
+  {
+    "id": "event_log",
+    "name": "事件日志与终端",
+    "icon": "🖥️",
+    "description": "查看系统事件日志，并在解锁后使用安全沙盒命令终端（dir / ls、ps、ping、netstat、scan、restore 等）。",
+    "initial": true,
+    "unlock_hint": "初始自带（命令终端需通关 CASE 03 解锁）"
+  },
+  {
+    "id": "verify_center",
+    "name": "验证中心",
+    "icon": "✅",
+    "description": "修复后执行系统重启与健康自检，实时观察 CPU、内存、磁盘、网络、安全评分与客户数据完整性。",
+    "initial": true,
+    "unlock_hint": "初始自带"
+  },
+  {
+    "id": "startup_analyzer",
+    "name": "启动项深度分析",
+    "icon": "🔍",
+    "description": "在系统设置中执行深度分析，揭示被伪装 / 隐藏的进程、启动项、服务与计划任务。",
+    "initial": false,
+    "unlock_hint": "通关 CASE 02 后解锁"
+  },
+  {
+    "id": "terminal",
+    "name": "事件日志 / 命令终端",
+    "icon": "⌨️",
+    "description": "解锁安全命令终端：dir / ls、ps、ping、netstat、scan、restore、cat 等，用于深层排查。",
+    "initial": false,
+    "unlock_hint": "通关 CASE 03 后解锁"
+  },
+  {
+    "id": "network_monitor",
+    "name": "网络与端口监控",
+    "icon": "🌐",
+    "description": "在系统设置的网络页显示实时连接与端口占用，便于识别异常外联。",
+    "initial": false,
+    "unlock_hint": "通关 CASE 04 后解锁"
+  },
+  {
+    "id": "sandbox_killer",
+    "name": "沙盒深度查杀工具",
+    "icon": "🛡️",
+    "description": "终极查杀工具，可对虚拟沙盒中的顽固持久化项做深度清除（后续扩展关卡使用）。",
+    "initial": false,
+    "unlock_hint": "通关 CASE 05 后解锁"
+  }
+]

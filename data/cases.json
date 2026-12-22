@@ -1,0 +1,3501 @@
+[
+  {
+    "id": "case_01",
+    "order": 1,
+    "code": "CASE 01",
+    "title": "开机就卡死的新笔记本",
+    "subtitle": "三个办公插件 + 一个被塞满的 C 盘",
+    "difficulty": 1,
+    "client": {
+      "name": "林晓",
+      "role": "应届毕业生",
+      "avatar": "🧑‍🎓",
+      "code": "CLI-014"
+    },
+    "briefing": {
+      "background": "周五傍晚，林晓抱着一台刚买两周的轻薄本冲进维修间。开机进入桌面后鼠标像被胶水粘住，点一下要等好几秒，C 盘指示灯一直狂闪。她第一句话就是：“师傅，我是不是中了大病毒？”",
+      "dialogues": [
+        {
+          "role": "林晓",
+          "text": "这电脑才买两周啊！开机就卡死，任务栏半天才出来，我论文还没写完呢……"
+        },
+        {
+          "role": "林晓",
+          "text": "我室友说这种情况八成是中木马了，网上还让我下载一个叫「隼翼加速」的软件试试，说能一键提速。"
+        },
+        {
+          "role": "维修师",
+          "text": "先别装任何来路不明的加速工具。我需要检查进程、启动项和磁盘，看看资源到底被什么吃掉了。"
+        }
+      ],
+      "complaint": "客户主观描述：“肯定是中了大病毒，不然怎么会卡成这样！”（注意：客户判断可能不准确）",
+      "symptoms": [
+        "开机进入桌面后响应极其缓慢，鼠标移动与点击严重卡顿",
+        "任务管理器显示多个陌生后台进程持续占用 CPU 与内存",
+        "C 盘可用空间只剩不到 6 GB，系统频繁提示磁盘空间不足",
+        "打开办公软件与浏览器时明显变慢，但暂时没有发现数据被锁"
+      ],
+      "goal": "查明卡顿的真实原因，在保全客户论文终稿与其他文档的前提下，让电脑恢复流畅并消除异常自启动。"
+    },
+    "requires_case": null,
+    "required_tools": [],
+    "reward": {
+      "coins": 80,
+      "xp": 70,
+      "unlock_tools": []
+    },
+    "pc": {
+      "os": "Windows 11 Home（虚拟沙盒）",
+      "owner": "林晓",
+      "disk_total_mb": 256000,
+      "disk_used_mb": 249856,
+      "cache_mb": 39424,
+      "memory_total_mb": 16384,
+      "update_status": "系统更新被暂停（C 盘空间不足）",
+      "disk_clue_id": "c_cache",
+      "processes": [
+        {
+          "pid": 4,
+          "name": "System",
+          "cpu": 0.3,
+          "memory_mb": 64,
+          "disk_mb": 0,
+          "signed": true,
+          "path": "C:/Windows/System32/ntoskrnl.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 980,
+          "name": "dwm.exe",
+          "cpu": 1.8,
+          "memory_mb": 220,
+          "disk_mb": 2,
+          "signed": true,
+          "path": "C:/Windows/System32/dwm.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1300,
+          "name": "svchost.exe",
+          "cpu": 1.2,
+          "memory_mb": 90,
+          "disk_mb": 1,
+          "signed": true,
+          "path": "C:/Windows/System32/svchost.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1344,
+          "name": "MsMpEng.exe",
+          "cpu": 1.4,
+          "memory_mb": 260,
+          "disk_mb": 6,
+          "signed": true,
+          "path": "C:/ProgramData/Microsoft/Defender/MsMpEng.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1420,
+          "name": "explorer.exe",
+          "cpu": 2.1,
+          "memory_mb": 180,
+          "disk_mb": 3,
+          "signed": true,
+          "path": "C:/Windows/explorer.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 3048,
+          "name": "OfficeNoteHelper.exe",
+          "cpu": 18.5,
+          "memory_mb": 420,
+          "disk_mb": 12,
+          "signed": false,
+          "path": "C:/Program Files/NotePlus/OfficeNoteHelper.exe",
+          "company": "NotePlus Studio",
+          "suspicious": true,
+          "clue_id": "c_startup_note",
+          "description": "办公便签插件后台助手"
+        },
+        {
+          "pid": 3120,
+          "name": "PDFTurboTray.exe",
+          "cpu": 12.2,
+          "memory_mb": 260,
+          "disk_mb": 4,
+          "signed": false,
+          "path": "C:/Program Files/PDFTurbo/PDFTurboTray.exe",
+          "company": "PDFTurbo",
+          "suspicious": true,
+          "clue_id": "c_startup_pdf",
+          "description": "PDF 转换器托盘进程"
+        },
+        {
+          "pid": 3260,
+          "name": "SmartClipboard.exe",
+          "cpu": 9.6,
+          "memory_mb": 190,
+          "disk_mb": 3,
+          "signed": false,
+          "path": "C:/Program Files/SmartClip/SmartClipboard.exe",
+          "company": "SmartClip",
+          "suspicious": true,
+          "clue_id": "c_startup_clip",
+          "description": "智能剪贴板常驻进程"
+        }
+      ],
+      "files": [
+        {
+          "path": "C:/Users/林晓/Desktop/备忘录.txt",
+          "kind": "text",
+          "size_kb": 2,
+          "content": "2026-05-18\n今天电脑又卡了……\n室友说「Kestrel Boost（隼翼加速）」可以让老电脑变快，还发了个下载链接。\n等论文交了再试试吧。\n—— 林晓",
+          "clue_id": "c_kestrel"
+        },
+        {
+          "path": "C:/Users/林晓/Desktop/故障现象记录.txt",
+          "kind": "text",
+          "size_kb": 3,
+          "content": "开机后：\n1. 桌面图标要 30 秒才全部显示\n2. 鼠标移动一顿一顿的\n3. C 盘一直提示空间不足\n4. 没看到勒索信，文件都还能打开"
+        },
+        {
+          "path": "C:/Users/林晓/Documents/毕业论文_终稿.docx",
+          "kind": "document",
+          "size_kb": 2460,
+          "critical": true,
+          "content": "《基于轻量化模型的城市交通流预测研究》终稿。\n答辩时间：下周三。\n这是林晓最重要的毕业资料，必须完好保全。",
+          "clue_id": "c_thesis"
+        },
+        {
+          "path": "C:/Users/林晓/Documents/课程表.xlsx",
+          "kind": "document",
+          "size_kb": 36,
+          "content": "2026 春季学期课程表（虚拟数据）"
+        },
+        {
+          "path": "C:/Program Files/NotePlus/OfficeNoteHelper.exe",
+          "kind": "executable",
+          "size_kb": 22400,
+          "suspicious": true,
+          "content": "OfficeNoteHelper.exe（虚拟可执行文件）\n发布者：NotePlus Studio\n数字签名：缺失\n行为：开机自启动，常驻后台并在前台写入便签缓存。",
+          "clue_id": "c_note_file"
+        },
+        {
+          "path": "C:/Program Files/NotePlus/Readme.txt",
+          "kind": "text",
+          "size_kb": 1,
+          "content": "NotePlus 办公便签插件\n默认随系统启动。若不需要，请在「系统设置 - 启动项」中禁用 OfficeNoteHelper。"
+        },
+        {
+          "path": "C:/Program Files/PDFTurbo/PDFTurboTray.exe",
+          "kind": "executable",
+          "size_kb": 18200,
+          "suspicious": true,
+          "content": "PDFTurboTray.exe（虚拟可执行文件）\nPDF 转换器托盘程序，安装时默认勾选了「开机自动运行」。"
+        },
+        {
+          "path": "C:/Program Files/SmartClip/SmartClipboard.exe",
+          "kind": "executable",
+          "size_kb": 9600,
+          "suspicious": true,
+          "content": "SmartClipboard.exe（虚拟可执行文件）\n剪贴板历史插件，常驻内存并同步剪贴板内容。"
+        },
+        {
+          "path": "C:/Windows/Temp/update_cache_01.tmp",
+          "kind": "binary",
+          "size_kb": 22118400,
+          "hidden": true,
+          "cache": true,
+          "content": "Windows Update 残留的下载缓存（约 21.6 GB）。可安全清理。"
+        },
+        {
+          "path": "C:/Windows/Temp/office_cache.dat",
+          "kind": "binary",
+          "size_kb": 18227200,
+          "hidden": true,
+          "cache": true,
+          "content": "办公套件更新与崩溃转储缓存（约 17.8 GB）。可安全清理。"
+        },
+        {
+          "path": "C:/Windows/Temp/thumb_cache.tmp",
+          "kind": "binary",
+          "size_kb": 24576,
+          "hidden": false,
+          "cache": true,
+          "content": "缩略图缓存（24 MB）。"
+        }
+      ],
+      "startup": [
+        {
+          "id": "s_note",
+          "name": "OfficeNoteHelper",
+          "command": "C:/Program Files/NotePlus/OfficeNoteHelper.exe --boot",
+          "publisher": "NotePlus Studio",
+          "enabled": true,
+          "suspicious": true,
+          "clue_id": "c_startup_note",
+          "spawn_process": "OfficeNoteHelper.exe",
+          "spawn_file": "C:/Program Files/NotePlus/OfficeNoteHelper.exe"
+        },
+        {
+          "id": "s_pdf",
+          "name": "PDFTurbo 自动更新",
+          "command": "C:/Program Files/PDFTurbo/PDFTurboTray.exe --autostart",
+          "publisher": "PDFTurbo",
+          "enabled": true,
+          "suspicious": true,
+          "clue_id": "c_startup_pdf",
+          "spawn_process": "PDFTurboTray.exe",
+          "spawn_file": "C:/Program Files/PDFTurbo/PDFTurboTray.exe"
+        },
+        {
+          "id": "s_clip",
+          "name": "SmartClipboard",
+          "command": "C:/Program Files/SmartClip/SmartClipboard.exe --minimized",
+          "publisher": "SmartClip",
+          "enabled": true,
+          "suspicious": true,
+          "clue_id": "c_startup_clip",
+          "spawn_process": "SmartClipboard.exe",
+          "spawn_file": "C:/Program Files/SmartClip/SmartClipboard.exe"
+        },
+        {
+          "id": "s_onedrive",
+          "name": "OneDrive 同步",
+          "command": "C:/Program Files/OneDrive/OneDrive.exe /background",
+          "publisher": "Microsoft",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "services": [
+        {
+          "name": "Spooler",
+          "display_name": "Print Spooler",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/Windows/System32/spoolsv.exe",
+          "image": "Microsoft"
+        },
+        {
+          "name": "wscsvc",
+          "display_name": "Security Center",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/Windows/System32/wscsvc.dll",
+          "image": "Microsoft"
+        }
+      ],
+      "scheduled_tasks": [
+        {
+          "id": "t_onedrive",
+          "name": "OneDrive Standalone Update Task",
+          "trigger": "登录后",
+          "action": "C:/Program Files/OneDrive/OneDrive.exe /update",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "network": {
+        "proxy_enabled": false,
+        "proxy_server": "",
+        "dns": [
+          "192.168.1.1",
+          "223.5.5.5"
+        ],
+        "connections": [
+          {
+            "protocol": "UDP",
+            "local": "127.0.0.1:53",
+            "remote": "192.168.1.1",
+            "port": 53,
+            "state": "LISTEN",
+            "process": "svchost.exe",
+            "pid": 1300
+          }
+        ]
+      },
+      "logs": [
+        {
+          "time": "2026-05-22 08:12:03",
+          "level": "警告",
+          "source": "Resource-Exhaustion",
+          "message": "系统页面文件使用率超过 85%，检测到内存压力。"
+        },
+        {
+          "time": "2026-05-22 08:12:30",
+          "level": "警告",
+          "source": "Windows Update",
+          "message": "更新安装失败：C 盘可用空间不足。"
+        },
+        {
+          "time": "2026-05-22 08:13:05",
+          "level": "信息",
+          "source": "Service Control Manager",
+          "message": "OfficeNoteHelper 随开机启动。"
+        }
+      ],
+      "disk_scan": "C:/Windows/Temp 占用约 39 GB，其中 Windows 更新与办公套件残留缓存可以被安全清理。"
+    },
+    "clues": [
+      {
+        "id": "c_startup_note",
+        "title": "自启动插件：OfficeNoteHelper",
+        "source": "任务管理器 / 系统设置 · 启动项",
+        "text": "NotePlus 办公便签插件在开机时自动拉起 OfficeNoteHelper.exe，占用约 420 MB 内存与 18% CPU，发布者无有效数字签名。",
+        "tags": [
+          "自启动",
+          "资源占用"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_startup_pdf",
+        "title": "自启动插件：PDFTurboTray",
+        "source": "任务管理器 / 系统设置 · 启动项",
+        "text": "PDF 转换器的 PDFTurboTray.exe 被设置为开机自启动，常驻后台占用约 12% CPU 与 260 MB 内存。",
+        "tags": [
+          "自启动",
+          "资源占用"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_startup_clip",
+        "title": "自启动插件：SmartClipboard",
+        "source": "任务管理器 / 系统设置 · 启动项",
+        "text": "SmartClipboard.exe 常驻后台占用约 10% CPU，持续同步剪贴板，并非系统必需组件。",
+        "tags": [
+          "自启动",
+          "资源占用"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_cache",
+        "title": "C 盘被临时缓存塞满",
+        "source": "系统设置 · 磁盘",
+        "text": "C 盘总容量 250 GB，已用 244 GB（97.6%），可用仅 6.0 GB；其中临时缓存约 38.5 GB，主要是系统更新与办公套件残留。",
+        "tags": [
+          "磁盘",
+          "缓存"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_note_file",
+        "title": "无签名的插件主程序",
+        "source": "文件资源管理器 · Program Files",
+        "text": "C:/Program Files/NotePlus/OfficeNoteHelper.exe 没有数字签名，Readme 明确说明其默认随系统启动。",
+        "tags": [
+          "文件",
+          "签名"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_thesis",
+        "title": "客户的毕业论文终稿",
+        "source": "文件资源管理器 · Documents",
+        "text": "毕业论文_终稿.docx 是客户下周答辩的关键资料，处置时必须确保不被误删。",
+        "tags": [
+          "客户数据"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_kestrel",
+        "title": "备忘录里的「隼翼加速」",
+        "source": "文件资源管理器 · 桌面备忘录",
+        "text": "备忘录提到室友推荐 Kestrel Boost（隼翼加速），但目前尚未安装。这是后续案件的伏笔，与本机卡顿没有直接因果关系。",
+        "tags": [
+          "暗线",
+          "干扰"
+        ],
+        "is_key": false
+      }
+    ],
+    "causes": [
+      {
+        "id": "cause_office_startup",
+        "label": "办公插件自启动堆积 + C 盘临时缓存占满",
+        "description": "三个办公插件随开机自动运行并持续占用资源，同时 C 盘可用空间不足导致系统交换与更新受阻，二者共同造成严重卡顿。",
+        "correct": true,
+        "required_clues": [
+          "c_startup_note",
+          "c_startup_pdf",
+          "c_startup_clip",
+          "c_cache"
+        ]
+      },
+      {
+        "id": "cause_virus",
+        "label": "木马病毒感染，导致系统文件损坏",
+        "description": "存在恶意程序并破坏了系统组件。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_disk_bad",
+        "label": "硬盘出现坏道，读写性能严重下降",
+        "description": "机械硬盘或固态硬盘出现物理坏道。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_ram",
+        "label": "内存条故障或接触不良",
+        "description": "内存硬件异常导致系统频繁卡死。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_update",
+        "label": "系统更新失败本身导致卡死",
+        "description": "Windows 更新损坏了系统文件。",
+        "correct": false,
+        "required_clues": []
+      }
+    ],
+    "repairs": [
+      {
+        "id": "rep_quick",
+        "name": "快速强制清理",
+        "category": "治标方案",
+        "description": "逐个结束三个插件的后台进程，让桌面立刻恢复响应。不会禁用自启动项，也不清理磁盘缓存。",
+        "cost_coins": 0,
+        "duration_sec": 2,
+        "data_retention": 1.0,
+        "thoroughness": 0.35,
+        "risky": false,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "OfficeNoteHelper.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "PDFTurboTray.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "SmartClipboard.exe"
+          }
+        ],
+        "warning": "进程退出后，下次开机仍会被自启动项拉起，C 盘依然爆满。"
+      },
+      {
+        "id": "rep_cache_only",
+        "name": "只清理 C 盘缓存",
+        "category": "保守方案",
+        "description": "清理 Windows 更新与办公套件的临时缓存，释放磁盘空间，但不处理三个自启动插件。",
+        "cost_coins": 5,
+        "duration_sec": 3,
+        "data_retention": 1.0,
+        "thoroughness": 0.55,
+        "risky": false,
+        "steps": [
+          {
+            "op": "clean_cache"
+          }
+        ],
+        "warning": "内存与 CPU 仍会被插件持续占用，重启后卡顿大概率复现。"
+      },
+      {
+        "id": "rep_deep",
+        "name": "精细彻底修复",
+        "category": "推荐方案",
+        "description": "结束插件进程、禁用三个自启动项，并安全清理 C 盘临时缓存，完整保留客户论文与其他文档。",
+        "cost_coins": 25,
+        "duration_sec": 4,
+        "data_retention": 1.0,
+        "thoroughness": 1.0,
+        "risky": false,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "OfficeNoteHelper.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "PDFTurboTray.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "SmartClipboard.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_note"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_pdf"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_clip"
+          },
+          {
+            "op": "clean_cache"
+          }
+        ],
+        "warning": ""
+      },
+      {
+        "id": "rep_reset",
+        "name": "一键恢复出厂设置",
+        "category": "危险方案",
+        "description": "重置系统盘并清空个人文件，能够消除卡顿，但客户资料无法保全。",
+        "cost_coins": 0,
+        "duration_sec": 8,
+        "data_retention": 0.2,
+        "thoroughness": 1.0,
+        "risky": true,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "OfficeNoteHelper.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "PDFTurboTray.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "SmartClipboard.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_note"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_pdf"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_clip"
+          },
+          {
+            "op": "clean_cache"
+          },
+          {
+            "op": "wipe_user_data"
+          }
+        ],
+        "warning": "将清空客户所有未备份的个人文件，包括毕业论文终稿！"
+      }
+    ],
+    "verification": {
+      "reboot": true,
+      "checks": [
+        {
+          "id": "v_note_proc",
+          "type": "process_absent",
+          "process": "OfficeNoteHelper.exe",
+          "label": "OfficeNoteHelper 进程已停止",
+          "hint": "便签插件仍在后台运行，卡顿可能持续。"
+        },
+        {
+          "id": "v_pdf_proc",
+          "type": "process_absent",
+          "process": "PDFTurboTray.exe",
+          "label": "PDFTurboTray 进程已停止",
+          "hint": "PDF 工具仍常驻后台占用资源。"
+        },
+        {
+          "id": "v_clip_proc",
+          "type": "process_absent",
+          "process": "SmartClipboard.exe",
+          "label": "SmartClipboard 进程已停止",
+          "hint": "剪贴板插件仍在后台运行。"
+        },
+        {
+          "id": "v_note_startup",
+          "type": "startup_disabled",
+          "item": "s_note",
+          "label": "便签插件自启动已禁用",
+          "hint": "重启后插件仍会被自动拉起。"
+        },
+        {
+          "id": "v_pdf_startup",
+          "type": "startup_disabled",
+          "item": "s_pdf",
+          "label": "PDFTurbo 自启动已禁用",
+          "hint": "重启后 PDF 插件仍会自动运行。"
+        },
+        {
+          "id": "v_clip_startup",
+          "type": "startup_disabled",
+          "item": "s_clip",
+          "label": "SmartClipboard 自启动已禁用",
+          "hint": "重启后剪贴板插件仍会自动运行。"
+        },
+        {
+          "id": "v_disk",
+          "type": "disk_free_above",
+          "value": 40000,
+          "label": "C 盘可用空间已恢复",
+          "hint": "C 盘临时缓存仍未清理，空间不足会继续拖慢系统。"
+        },
+        {
+          "id": "v_thesis",
+          "type": "file_exists",
+          "path": "C:/Users/林晓/Documents/毕业论文_终稿.docx",
+          "label": "客户论文终稿完好",
+          "hint": "客户关键论文已丢失。请重新开始本案，或确认是否提前备份。"
+        },
+        {
+          "id": "v_security",
+          "type": "security_at_least",
+          "value": 90,
+          "label": "系统安全评分达标",
+          "hint": "仍有可疑自启动项或异常进程残留。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "case_02",
+    "order": 2,
+    "code": "CASE 02",
+    "title": "永远关不掉的弹窗广告",
+    "subtitle": "结束进程只是开始，重启后它还会回来",
+    "difficulty": 2,
+    "client": {
+      "name": "周岚",
+      "role": "广告公司文案",
+      "avatar": "👩‍💼",
+      "code": "CLI-027"
+    },
+    "briefing": {
+      "background": "周岚的办公电脑每隔十几分钟就会在屏幕右下角弹出广告窗口，关掉一个又来一个。她在任务管理器里结束了那个叫 PromoPop 的进程，安静了五分钟——重启之后，广告又准时出现。更要命的是，桌面上还躺着一份明天要交的投标书草稿。",
+      "dialogues": [
+        {
+          "role": "周岚",
+          "text": "我明明结束过那个进程，为什么一重启它又回来了？还越弹越勤！"
+        },
+        {
+          "role": "周岚",
+          "text": "桌面上的「星河投标书_草稿.docx」明天上午就要交，你可千万别给我删了！"
+        },
+        {
+          "role": "维修师",
+          "text": "结束进程只是止血。要让弹窗不再复活，得找到是谁在每次开机时把它重新拉起来。"
+        }
+      ],
+      "complaint": "客户主观描述：“肯定是浏览器被装了广告插件，我把浏览器卸载重装过也没用！”（注意：客户判断可能不准确）",
+      "symptoms": [
+        "桌面右下角周期性弹出推广广告窗口，关掉后仍会再次出现",
+        "任务管理器中有可疑进程 PromoPop.exe，结束后暂时安静",
+        "重启系统或重新登录后弹窗进程自动复活",
+        "桌面上的「星河投标书_草稿.docx」是客户的重要工作文件"
+      ],
+      "goal": "找出弹窗程序反复复活的原因，彻底清除其持久化机制，同时确保客户投标书草稿完好无损。"
+    },
+    "requires_case": "case_04",
+    "required_tools": [],
+    "reward": {
+      "coins": 100,
+      "xp": 85,
+      "unlock_tools": [
+        "startup_analyzer"
+      ]
+    },
+    "pc": {
+      "os": "Windows 11 Pro（虚拟沙盒）",
+      "owner": "周岚",
+      "disk_total_mb": 256000,
+      "disk_used_mb": 168960,
+      "cache_mb": 5120,
+      "memory_total_mb": 16384,
+      "update_status": "系统更新正常",
+      "disk_clue_id": null,
+      "processes": [
+        {
+          "pid": 4,
+          "name": "System",
+          "cpu": 0.3,
+          "memory_mb": 64,
+          "disk_mb": 0,
+          "signed": true,
+          "path": "C:/Windows/System32/ntoskrnl.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 980,
+          "name": "dwm.exe",
+          "cpu": 1.6,
+          "memory_mb": 210,
+          "disk_mb": 2,
+          "signed": true,
+          "path": "C:/Windows/System32/dwm.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1300,
+          "name": "svchost.exe",
+          "cpu": 1.1,
+          "memory_mb": 88,
+          "disk_mb": 1,
+          "signed": true,
+          "path": "C:/Windows/System32/svchost.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1344,
+          "name": "MsMpEng.exe",
+          "cpu": 1.3,
+          "memory_mb": 250,
+          "disk_mb": 5,
+          "signed": true,
+          "path": "C:/ProgramData/Microsoft/Defender/MsMpEng.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1420,
+          "name": "explorer.exe",
+          "cpu": 2.0,
+          "memory_mb": 175,
+          "disk_mb": 3,
+          "signed": true,
+          "path": "C:/Windows/explorer.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 2600,
+          "name": "WinWord.exe",
+          "cpu": 3.2,
+          "memory_mb": 320,
+          "disk_mb": 4,
+          "signed": true,
+          "path": "C:/Program Files/Microsoft Office/root/Office16/WINWORD.EXE",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 4412,
+          "name": "PromoPop.exe",
+          "cpu": 7.5,
+          "memory_mb": 260,
+          "disk_mb": 3,
+          "signed": false,
+          "path": "C:/ProgramData/PromoPop/pop.exe",
+          "company": "未知发布者",
+          "suspicious": true,
+          "clue_id": "c_pop_proc",
+          "description": "推广弹窗主进程"
+        }
+      ],
+      "files": [
+        {
+          "path": "C:/ProgramData/PromoPop/pop.exe",
+          "kind": "executable",
+          "size_kb": 18600,
+          "hidden": false,
+          "suspicious": true,
+          "content": "pop.exe（虚拟可执行文件）\n无数字签名。内嵌推广弹窗模块，支持 --silent 后台常驻与 --task 定时弹出。",
+          "clue_id": "c_pop_binary"
+        },
+        {
+          "path": "C:/ProgramData/PromoPop/config.dat",
+          "kind": "binary",
+          "size_kb": 12,
+          "hidden": true,
+          "suspicious": true,
+          "content": "推广配置（可读文本模拟）\npopup_interval=600\nad_channels=games,coupons,loans\ninstall_source=高速PDF转换器_安装包.exe\nupdate_channel=http://ad.promo-pop.example/panel",
+          "clue_id": "c_pop_config"
+        },
+        {
+          "path": "C:/Users/周岚/Downloads/高速PDF转换器_安装包.exe",
+          "kind": "installer",
+          "size_kb": 45000,
+          "suspicious": true,
+          "content": "高速PDF转换器 安装包（虚拟）\n安装协议第 7 条：将同时安装合作方推广组件 PromoPop，并创建开机自启动项与每日更新计划任务。\n—— 来源：某软件下载站高速下载通道",
+          "clue_id": "c_pop_installer"
+        },
+        {
+          "path": "C:/Users/周岚/Desktop/星河投标书_草稿.docx",
+          "kind": "document",
+          "size_kb": 3800,
+          "critical": true,
+          "content": "「星河广场」品牌年度传播方案投标书（草稿）\n提交截止：明天 10:00\n客户：星河地产\n—— 必须完好保全的核心工作文件。",
+          "clue_id": "c_bid_doc"
+        },
+        {
+          "path": "C:/Users/周岚/Documents/合同模板.docx",
+          "kind": "document",
+          "size_kb": 120,
+          "content": "广告代理合同模板（虚拟数据）"
+        },
+        {
+          "path": "C:/Users/周岚/Desktop/客户联系人.txt",
+          "kind": "text",
+          "size_kb": 1,
+          "content": "星河地产市场部 陈经理 138****2231\n明日提案会议 10:00，请携带投标书打印稿。"
+        }
+      ],
+      "startup": [
+        {
+          "id": "s_pop",
+          "name": "PromoPop 自动更新",
+          "command": "C:/ProgramData/PromoPop/pop.exe --silent",
+          "publisher": "未知发布者",
+          "enabled": true,
+          "suspicious": true,
+          "clue_id": "c_pop_startup",
+          "spawn_process": "PromoPop.exe",
+          "spawn_file": "C:/ProgramData/PromoPop/pop.exe"
+        },
+        {
+          "id": "s_security",
+          "name": "Windows Security notification icon",
+          "command": "C:/Windows/System32/SecurityHealthSystray.exe",
+          "publisher": "Microsoft",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "services": [
+        {
+          "name": "Spooler",
+          "display_name": "Print Spooler",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/Windows/System32/spoolsv.exe",
+          "publisher": "Microsoft"
+        },
+        {
+          "name": "Themes",
+          "display_name": "Themes",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/Windows/System32/svchost.exe",
+          "publisher": "Microsoft"
+        }
+      ],
+      "scheduled_tasks": [
+        {
+          "id": "t_pop",
+          "name": "PromoPopUpdateTask",
+          "trigger": "登录时 / 每 30 分钟",
+          "action": "C:/ProgramData/PromoPop/pop.exe --task",
+          "enabled": true,
+          "suspicious": true,
+          "clue_id": "c_pop_task",
+          "spawn_process": "PromoPop.exe",
+          "spawn_file": "C:/ProgramData/PromoPop/pop.exe"
+        },
+        {
+          "id": "t_office",
+          "name": "Office 自动保存检查",
+          "trigger": "每 60 分钟",
+          "action": "C:/Program Files/Microsoft Office/OfficeSaveCheck.exe",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "network": {
+        "proxy_enabled": false,
+        "proxy_server": "",
+        "dns": [
+          "192.168.1.1",
+          "223.5.5.5"
+        ],
+        "connections": [
+          {
+            "protocol": "TCP",
+            "local": "192.168.1.35:51420",
+            "remote": "ad.promo-pop.example",
+            "port": 80,
+            "state": "ESTABLISHED",
+            "process": "PromoPop.exe",
+            "pid": 4412,
+            "suspicious": false
+          }
+        ]
+      },
+      "logs": [
+        {
+          "time": "2026-05-20 09:00:12",
+          "level": "信息",
+          "source": "TaskScheduler",
+          "message": "计划任务 PromoPopUpdateTask 已由安装程序创建。"
+        },
+        {
+          "time": "2026-05-20 09:00:18",
+          "level": "信息",
+          "source": "Registry",
+          "message": "启动项 PromoPop 自动更新 已写入 HKLM/Run。"
+        },
+        {
+          "time": "2026-05-20 09:04:27",
+          "level": "警告",
+          "source": "Defender",
+          "message": "检测到潜在不受欢迎的程序 PromoPop，但已被用户选择忽略。"
+        }
+      ]
+    },
+    "clues": [
+      {
+        "id": "c_pop_proc",
+        "title": "可疑进程 PromoPop.exe",
+        "source": "任务管理器 · 进程",
+        "text": "PromoPop.exe（PID 4412）无数字签名，来自 C:/ProgramData/PromoPop/pop.exe，持续占用 CPU 并弹出广告窗口。",
+        "tags": [
+          "进程",
+          "广告"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_pop_startup",
+        "title": "启动项：PromoPop 自动更新",
+        "source": "系统设置 · 启动项",
+        "text": "启动项「PromoPop 自动更新」开机执行 pop.exe --silent，发布者为未知。这就是结束进程后重启又复活的原因之一。",
+        "tags": [
+          "持久化",
+          "启动项"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_pop_task",
+        "title": "计划任务：PromoPopUpdateTask",
+        "source": "系统设置 · 计划任务",
+        "text": "计划任务 PromoPopUpdateTask 在登录时与每 30 分钟执行 pop.exe --task，形成第二重持久化。只清理启动项仍会被它重新拉起。",
+        "tags": [
+          "持久化",
+          "计划任务"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_pop_installer",
+        "title": "捆绑推广组件的安装包",
+        "source": "文件资源管理器 · Downloads",
+        "text": "「高速PDF转换器_安装包.exe」的协议第 7 条写明会捆绑安装 PromoPop，并创建自启动项与每日更新计划任务。弹窗来源正是它。",
+        "tags": [
+          "来源",
+          "安装包"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_pop_config",
+        "title": "PromoPop 推广配置",
+        "source": "文件资源管理器 · ProgramData",
+        "text": "隐藏的 config.dat 记录了弹窗间隔、推广渠道与更新地址，印证 pop.exe 并非正常办公软件。",
+        "tags": [
+          "文件",
+          "配置"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_pop_binary",
+        "title": "PromoPop 主程序文件",
+        "source": "文件资源管理器 · ProgramData",
+        "text": "pop.exe 位于隐藏目录 ProgramData/PromoPop，无数字签名，带 --silent 与 --task 两个运行模式。",
+        "tags": [
+          "文件",
+          "可执行"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_bid_doc",
+        "title": "客户投标书草稿",
+        "source": "文件资源管理器 · 桌面",
+        "text": "星河投标书_草稿.docx 是客户明天上午提案的核心文件，任何清理操作都必须保全它。",
+        "tags": [
+          "客户数据"
+        ],
+        "is_key": false
+      }
+    ],
+    "causes": [
+      {
+        "id": "cause_adware_persist",
+        "label": "推广弹窗程序 PromoPop 通过启动项 + 计划任务双持久化（由捆绑安装包植入）",
+        "description": "高速PDF转换器安装包捆绑安装了 PromoPop，并同时创建了自启动项与计划任务，因此结束进程或只清理其中一处，重启后仍会复活。",
+        "correct": true,
+        "required_clues": [
+          "c_pop_proc",
+          "c_pop_startup",
+          "c_pop_task",
+          "c_pop_installer"
+        ]
+      },
+      {
+        "id": "cause_browser",
+        "label": "浏览器被安装了广告插件",
+        "description": "弹窗由浏览器扩展产生。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_gpu",
+        "label": "显卡驱动异常导致弹窗",
+        "description": "显示驱动故障。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_update",
+        "label": "Windows 更新失败引发系统弹窗",
+        "description": "系统组件异常。",
+        "correct": false,
+        "required_clues": []
+      }
+    ],
+    "repairs": [
+      {
+        "id": "rep_quick",
+        "name": "强制结束弹窗进程",
+        "category": "治标方案",
+        "description": "只结束 PromoPop.exe。进程会暂时消失，但启动项和计划任务都还在。",
+        "cost_coins": 0,
+        "duration_sec": 1,
+        "data_retention": 1.0,
+        "thoroughness": 0.25,
+        "risky": false,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "PromoPop.exe"
+          }
+        ],
+        "warning": "重启后 PromoPop 会被启动项与计划任务再次拉起，弹窗照旧。"
+      },
+      {
+        "id": "rep_startup_only",
+        "name": "清理启动项并结束进程",
+        "category": "不彻底方案",
+        "description": "结束进程并禁用「PromoPop 自动更新」自启动项，但忽略计划任务与程序文件。",
+        "cost_coins": 10,
+        "duration_sec": 2,
+        "data_retention": 1.0,
+        "thoroughness": 0.55,
+        "risky": false,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "PromoPop.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_pop"
+          }
+        ],
+        "warning": "计划任务 PromoPopUpdateTask 仍会每 30 分钟把弹窗程序重新拉起。"
+      },
+      {
+        "id": "rep_deep",
+        "name": "精细彻底修复：双持久化清除",
+        "category": "推荐方案",
+        "description": "结束进程、禁用启动项、删除计划任务，隔离主程序与配置，同时备份客户投标书草稿，并隔离捆绑安装包。",
+        "cost_coins": 35,
+        "duration_sec": 4,
+        "data_retention": 1.0,
+        "thoroughness": 1.0,
+        "risky": false,
+        "steps": [
+          {
+            "op": "backup_file",
+            "target": "C:/Users/周岚/Desktop/星河投标书_草稿.docx"
+          },
+          {
+            "op": "end_process",
+            "target": "PromoPop.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_pop"
+          },
+          {
+            "op": "delete_task",
+            "target": "t_pop"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/PromoPop/pop.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/PromoPop/config.dat"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/Users/周岚/Downloads/高速PDF转换器_安装包.exe"
+          }
+        ],
+        "warning": ""
+      },
+      {
+        "id": "rep_reset",
+        "name": "一键恢复出厂设置",
+        "category": "危险方案",
+        "description": "重置系统盘，弹窗当然会消失，但客户桌面上的投标书草稿也会被清空。",
+        "cost_coins": 0,
+        "duration_sec": 8,
+        "data_retention": 0.2,
+        "thoroughness": 1.0,
+        "risky": true,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "PromoPop.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_pop"
+          },
+          {
+            "op": "delete_task",
+            "target": "t_pop"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/PromoPop/pop.exe"
+          },
+          {
+            "op": "wipe_user_data"
+          }
+        ],
+        "warning": "将清空客户未备份的个人文件，包括明天要交的投标书草稿！"
+      }
+    ],
+    "verification": {
+      "reboot": true,
+      "checks": [
+        {
+          "id": "v_pop_proc",
+          "type": "process_absent",
+          "process": "PromoPop.exe",
+          "label": "PopPop 弹窗进程已清除",
+          "hint": "PromoPop 进程在重启后仍然存在，持久化项没有清理干净。"
+        },
+        {
+          "id": "v_pop_startup",
+          "type": "startup_disabled",
+          "item": "s_pop",
+          "label": "PromoPop 自启动已禁用",
+          "hint": "启动项仍启用，重启会再次拉起弹窗程序。"
+        },
+        {
+          "id": "v_pop_task",
+          "type": "task_disabled",
+          "task": "t_pop",
+          "label": "PromoPop 计划任务已删除",
+          "hint": "计划任务仍启用，会周期性重新启动弹窗程序。"
+        },
+        {
+          "id": "v_pop_file",
+          "type": "file_absent",
+          "path": "C:/ProgramData/PromoPop/pop.exe",
+          "label": "弹窗主程序已隔离",
+          "hint": "主程序文件仍在原位，可能被其他入口重新启动。"
+        },
+        {
+          "id": "v_pop_config",
+          "type": "file_absent",
+          "path": "C:/ProgramData/PromoPop/config.dat",
+          "label": "隐藏配置文件已清理",
+          "hint": "PromoPop 的隐藏配置仍然残留。"
+        },
+        {
+          "id": "v_bid",
+          "type": "file_exists",
+          "path": "C:/Users/周岚/Desktop/星河投标书_草稿.docx",
+          "label": "客户投标书草稿完好",
+          "hint": "客户关键文件丢失！请重新开始本案，或在操作前先备份文件。"
+        },
+        {
+          "id": "v_security",
+          "type": "security_at_least",
+          "value": 90,
+          "label": "系统安全评分达标",
+          "hint": "仍有可疑持久化项或异常进程残留。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "case_03",
+    "order": 3,
+    "code": "CASE 03",
+    "title": "剪辑师的诡异蓝屏",
+    "subtitle": "客户坚持是显卡坏了，日志却指向别处",
+    "difficulty": 3,
+    "client": {
+      "name": "陈默",
+      "role": "影视剪辑师",
+      "avatar": "🎬",
+      "code": "CLI-041"
+    },
+    "briefing": {
+      "background": "陈默的工作站最近在渲染和播放时间线时频繁蓝屏。他坚持认为是显卡老化，还拒绝了同事帮忙看日志的提议——“老赵说了，肯定是显卡，换一张就好”。可这台机器的显卡上个月才换过。",
+      "dialogues": [
+        {
+          "role": "陈默",
+          "text": "又蓝屏了！我这张卡是不是不行了？客户片子明天就要交，赶紧给我换显卡吧。"
+        },
+        {
+          "role": "陈默",
+          "text": "老赵也说是显卡，他做了十几年后期了，应该不会错。"
+        },
+        {
+          "role": "维修师",
+          "text": "换卡之前，我先看看蓝屏转储和最近安装的软件。如果硬件没问题，换了也是白花钱。"
+        }
+      ],
+      "complaint": "客户主观描述：“显卡坏了，老赵也这么说的，换一张就行。”（注意：可能存在误导信息）",
+      "symptoms": [
+        "打开或渲染视频时间线时随机蓝屏，错误码指向显示驱动超时",
+        "事件日志中出现显示驱动停止响应（TDR）与应用程序内存访问冲突",
+        "系统最近安装过一款“破解版”剪辑插件，但客户没有重视",
+        "同事老赵的邮件坚称是显卡老化，建议直接换卡"
+      ],
+      "goal": "通过日志与文件调查找出蓝屏的真实原因，清除问题软件，同时保全客户的剪辑工程文件。"
+    },
+    "requires_case": "case_01",
+    "required_tools": [],
+    "reward": {
+      "coins": 130,
+      "xp": 105,
+      "unlock_tools": [
+        "terminal"
+      ]
+    },
+    "pc": {
+      "os": "Windows 10 Pro for Workstations（虚拟沙盒）",
+      "owner": "陈默",
+      "disk_total_mb": 512000,
+      "disk_used_mb": 337920,
+      "cache_mb": 4096,
+      "memory_total_mb": 32768,
+      "update_status": "系统更新正常",
+      "disk_clue_id": null,
+      "processes": [
+        {
+          "pid": 4,
+          "name": "System",
+          "cpu": 0.4,
+          "memory_mb": 80,
+          "disk_mb": 0,
+          "signed": true,
+          "path": "C:/Windows/System32/ntoskrnl.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 980,
+          "name": "dwm.exe",
+          "cpu": 2.1,
+          "memory_mb": 240,
+          "disk_mb": 3,
+          "signed": true,
+          "path": "C:/Windows/System32/dwm.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1300,
+          "name": "svchost.exe",
+          "cpu": 1.2,
+          "memory_mb": 90,
+          "disk_mb": 1,
+          "signed": true,
+          "path": "C:/Windows/System32/svchost.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1344,
+          "name": "MsMpEng.exe",
+          "cpu": 1.5,
+          "memory_mb": 270,
+          "disk_mb": 6,
+          "signed": true,
+          "path": "C:/ProgramData/Microsoft/Defender/MsMpEng.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1420,
+          "name": "explorer.exe",
+          "cpu": 1.8,
+          "memory_mb": 170,
+          "disk_mb": 2,
+          "signed": true,
+          "path": "C:/Windows/explorer.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 4100,
+          "name": "PremierePro.exe",
+          "cpu": 8.4,
+          "memory_mb": 2100,
+          "disk_mb": 18,
+          "signed": true,
+          "path": "C:/Program Files/Adobe/Adobe Premiere Pro 2025/Adobe Premiere Pro.exe",
+          "company": "Adobe Inc."
+        },
+        {
+          "pid": 5120,
+          "name": "FilmFXHost.exe",
+          "cpu": 24.0,
+          "memory_mb": 2600,
+          "disk_mb": 14,
+          "signed": false,
+          "path": "C:/ProgramData/FilmFX/fxhost.exe",
+          "company": "FilmFX Crack Team（未知）",
+          "suspicious": true,
+          "clue_id": "c_fx_proc",
+          "description": "FilmFX 破解版宿主进程，内存持续上涨"
+        },
+        {
+          "pid": 5150,
+          "name": "FilmFXLicense.exe",
+          "cpu": 2.5,
+          "memory_mb": 120,
+          "disk_mb": 2,
+          "signed": false,
+          "path": "C:/ProgramData/FilmFX/fxsvc.exe",
+          "company": "FilmFX Crack Team（未知）",
+          "suspicious": true,
+          "description": "FilmFX 许可服务进程"
+        }
+      ],
+      "files": [
+        {
+          "path": "C:/ProgramData/FilmFX/fxhost.exe",
+          "kind": "executable",
+          "size_kb": 64000,
+          "hidden": true,
+          "suspicious": true,
+          "content": "fxhost.exe（虚拟可执行文件）\n无数字签名。破解版 FilmFX 插件宿主，加载 fxd3d_hook.dll 注入图形管线，存在内存泄漏。"
+        },
+        {
+          "path": "C:/ProgramData/FilmFX/fxsvc.exe",
+          "kind": "executable",
+          "size_kb": 21000,
+          "hidden": true,
+          "suspicious": true,
+          "content": "fxsvc.exe（虚拟可执行文件）\n伪装成 FilmFX 许可服务，随服务启动常驻。"
+        },
+        {
+          "path": "C:/ProgramData/FilmFX/readme.txt",
+          "kind": "text",
+          "size_kb": 2,
+          "suspicious": true,
+          "content": "FilmFX Pro 4.2 破解版说明\n1. 已禁用数字签名校验\n2. 请勿更新，否则破解失效\n3. 若出现蓝屏，请安装官网驱动（本说明不建议排查日志）\n—— FilmFX Crack Team",
+          "clue_id": "c_fx_readme"
+        },
+        {
+          "path": "C:/Users/陈默/Downloads/FilmFX_Pro_v4.2_破解版.exe",
+          "kind": "installer",
+          "size_kb": 88000,
+          "suspicious": true,
+          "content": "FilmFX Pro v4.2 破解版安装器（虚拟）\n安装时注册了服务 FilmFXLicenseSvc 与启动项 FilmFX Helper，并释放隐藏目录 ProgramData/FilmFX。",
+          "clue_id": "c_fx_installer"
+        },
+        {
+          "path": "C:/Users/陈默/Documents/邮件导出/老赵_关于蓝屏的回复.txt",
+          "kind": "email",
+          "size_kb": 2,
+          "content": "发件人：老赵\n主题：Re: 蓝屏问题\n正文：\n陈默，你这情况我见多了，显卡八成老化了。别折腾日志了，直接换一张 4080 吧，换完肯定好。\n—— 老赵",
+          "clue_id": "c_decoy_email"
+        },
+        {
+          "path": "C:/Users/陈默/Documents/剪辑工程/纪录片_第三版.prproj",
+          "kind": "document",
+          "size_kb": 15600,
+          "critical": true,
+          "content": "《山河之间》纪录片第三版剪辑工程文件。\n包含全部时间线、字幕与调色工程数据，客户重要工作成果，必须保全。",
+          "clue_id": "c_project"
+        },
+        {
+          "path": "C:/Users/陈默/Desktop/项目排期.xlsx",
+          "kind": "document",
+          "size_kb": 42,
+          "content": "本周项目交付排期（虚拟数据）"
+        },
+        {
+          "path": "C:/Users/陈默/Desktop/故障记录.txt",
+          "kind": "text",
+          "size_kb": 2,
+          "content": "蓝屏记录：\n5/19 14:22 播放 4K 时间线\n5/19 18:03 渲染导出\n5/20 09:10 刚打开工程\n共同点：都开了 FilmFX 插件面板"
+        }
+      ],
+      "startup": [
+        {
+          "id": "s_filmfx",
+          "name": "FilmFX Helper",
+          "command": "C:/ProgramData/FilmFX/fxhost.exe --background",
+          "publisher": "FilmFX Crack Team",
+          "enabled": true,
+          "suspicious": true,
+          "clue_id": "c_fx_startup",
+          "spawn_process": "FilmFXHost.exe",
+          "spawn_file": "C:/ProgramData/FilmFX/fxhost.exe"
+        },
+        {
+          "id": "s_adobe",
+          "name": "Adobe Creative Cloud",
+          "command": "C:/Program Files/Adobe/CC/CCXProcess.exe",
+          "publisher": "Adobe Inc.",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "services": [
+        {
+          "name": "FilmFXLicenseSvc",
+          "display_name": "FilmFX License Service",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/ProgramData/FilmFX/fxsvc.exe",
+          "description": "镜像劫持许可验证服务",
+          "suspicious": true,
+          "clue_id": "c_fx_service",
+          "spawn_process": "FilmFXLicense.exe",
+          "spawn_file": "C:/ProgramData/FilmFX/fxsvc.exe"
+        },
+        {
+          "name": "Spooler",
+          "display_name": "Print Spooler",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/Windows/System32/spoolsv.exe",
+          "publisher": "Microsoft"
+        }
+      ],
+      "scheduled_tasks": [
+        {
+          "id": "t_adobe",
+          "name": "Adobe Acrobat Update Task",
+          "trigger": "每日",
+          "action": "C:/Program Files/Adobe/Acrobat/Update.exe",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "network": {
+        "proxy_enabled": false,
+        "proxy_server": "",
+        "dns": [
+          "192.168.1.1",
+          "223.5.5.5"
+        ],
+        "connections": []
+      },
+      "logs": [
+        {
+          "time": "2026-05-20 09:12:10",
+          "level": "警告",
+          "source": "Display",
+          "message": "nvlddmkm 事件 ID 4101：显示驱动停止响应并已成功恢复（TDR）。已知第三方图形钩子模块 fxd3d_hook.dll 处于加载状态。",
+          "clue_id": "c_fx_driver_log"
+        },
+        {
+          "time": "2026-05-20 09:12:44",
+          "level": "错误",
+          "source": "Application Error",
+          "message": "错误模块：fxd3d_hook.dll（属于 C:/ProgramData/FilmFX/fxhost.exe）。异常代码 0xc0000005，内存访问冲突，提交内存 15.8 GB/16 GB。",
+          "clue_id": "c_fx_crash_log"
+        },
+        {
+          "time": "2026-05-20 09:13:02",
+          "level": "信息",
+          "source": "Windows Error Reporting",
+          "message": "已生成蓝屏转储文件：C:/Windows/Minidump/0520-0912.dmp。"
+        },
+        {
+          "time": "2026-05-20 09:15:00",
+          "level": "信息",
+          "source": "MemoryDiagnostics",
+          "message": "Windows 内存诊断：未发现物理内存错误。"
+        },
+        {
+          "time": "2026-05-20 09:16:20",
+          "level": "信息",
+          "source": "Windows Update",
+          "message": "系统更新 KB5031354 安装成功。"
+        },
+        {
+          "time": "2026-05-20 09:17:01",
+          "level": "信息",
+          "source": "Service Control Manager",
+          "message": "服务 FilmFX License Service 已启动（C:/ProgramData/FilmFX/fxsvc.exe）。",
+          "clue_id": "c_fx_service_log"
+        }
+      ]
+    },
+    "clues": [
+      {
+        "id": "c_fx_proc",
+        "title": "内存持续上涨的 FilmFXHost.exe",
+        "source": "任务管理器 · 进程",
+        "text": "FilmFXHost.exe 无数字签名，常驻后台且内存占用持续上涨到 2.6 GB，CPU 24%，来自隐藏目录 ProgramData/FilmFX。",
+        "tags": [
+          "进程",
+          "内存"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_fx_service",
+        "title": "伪装成许可服务的 FilmFXLicenseSvc",
+        "source": "系统设置 · 服务",
+        "text": "服务 FilmFX License Service 指向隐藏程序 ProgramData/FilmFX/fxsvc.exe，随系统启动，开发者显示为破解团队。",
+        "tags": [
+          "持久化",
+          "服务"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_fx_startup",
+        "title": "启动项：FilmFX Helper",
+        "source": "系统设置 · 启动项",
+        "text": "启动项 FilmFX Helper 在开机时运行 fxhost.exe --background，让蓝屏元凶随开机复活。",
+        "tags": [
+          "持久化",
+          "启动项"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_fx_driver_log",
+        "title": "显示驱动 TDR 日志",
+        "source": "事件日志",
+        "text": "nvlddmkm 事件 4101 显示驱动超时恢复，同时记录的已加载第三方图形钩子 fxd3d_hook.dll 正是 FilmFX 的模块——驱动是被钩子拖垮的，不一定坏了。",
+        "tags": [
+          "日志",
+          "驱动"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_fx_crash_log",
+        "title": "fxhost.exe 内存访问冲突",
+        "source": "事件日志",
+        "text": "Application Error 明确记录错误模块 fxd3d_hook.dll 属于 fxhost.exe，异常 0xc0000005，提交内存接近上限，证明蓝屏由插件内存泄漏引发。",
+        "tags": [
+          "日志",
+          "内存"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_fx_installer",
+        "title": "FilmFX 破解版安装器",
+        "source": "文件资源管理器 · Downloads",
+        "text": "FilmFX_Pro_v4.2_破解版.exe 安装时注册了 FilmFXLicenseSvc 服务和 FilmFX Helper 启动项，并释放隐藏目录 ProgramData/FilmFX。",
+        "tags": [
+          "来源",
+          "安装包"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_fx_readme",
+        "title": "破解版说明文件",
+        "source": "文件资源管理器 · ProgramData",
+        "text": "readme 写明已禁用数字签名校验、请勿更新，并建议蓝屏时“直接装驱动”，明显在回避日志中的真实错误。",
+        "tags": [
+          "文件",
+          "签名"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_fx_service_log",
+        "title": "服务启动日志",
+        "source": "事件日志",
+        "text": "Service Control Manager 记录 FilmFX License Service 正在运行，二进制路径位于 ProgramData/FilmFX。",
+        "tags": [
+          "日志",
+          "服务"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_decoy_email",
+        "title": "老赵的“换显卡”邮件",
+        "source": "文件资源管理器 · 邮件导出",
+        "text": "同事老赵凭经验认定显卡老化，建议直接换卡，但没有提供任何检测依据。这是一条人为误导信息。",
+        "tags": [
+          "误导",
+          "干扰"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_project",
+        "title": "客户的纪录片剪辑工程",
+        "source": "文件资源管理器 · 剪辑工程",
+        "text": "纪录片_第三版.prproj 是客户的核心工作成果，必须确保在清理插件时不被误删。",
+        "tags": [
+          "客户数据"
+        ],
+        "is_key": false
+      }
+    ],
+    "causes": [
+      {
+        "id": "cause_pirate_plugin",
+        "label": "盗版插件 FilmFX Pro 注入图形管线，导致内存泄漏与显卡驱动冲突",
+        "description": "日志中的错误模块 fxd3d_hook.dll 属于 FilmFX，内存提交接近上限；驱动 TDR 是插件钩子拖垮的正常显卡，而非硬件损坏。",
+        "correct": true,
+        "required_clues": [
+          "c_fx_proc",
+          "c_fx_service",
+          "c_fx_driver_log",
+          "c_fx_crash_log",
+          "c_fx_installer"
+        ]
+      },
+      {
+        "id": "cause_gpu_hardware",
+        "label": "独立显卡硬件老化或损坏",
+        "description": "显卡物理故障需要更换。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_psu",
+        "label": "电源供电不稳导致蓝屏",
+        "description": "电源功率不足或老化。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_os_update",
+        "label": "Windows 更新损坏了显卡驱动",
+        "description": "系统更新导致驱动不兼容。",
+        "correct": false,
+        "required_clues": []
+      }
+    ],
+    "repairs": [
+      {
+        "id": "rep_driver",
+        "name": "按客户要求重装显卡驱动",
+        "category": "治标方案",
+        "description": "重新安装官方显卡驱动并结束当前插件进程，但不处理 FilmFX 的服务与启动项。",
+        "cost_coins": 20,
+        "duration_sec": 4,
+        "data_retention": 1.0,
+        "thoroughness": 0.25,
+        "risky": false,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "FilmFXHost.exe"
+          }
+        ],
+        "warning": "重启后启动项与服务会把 FilmFX 重新拉起，蓝屏仍会复发。"
+      },
+      {
+        "id": "rep_startup_only",
+        "name": "仅卸载 FilmFX 启动项",
+        "category": "不彻底方案",
+        "description": "结束插件进程并禁用启动项，但忽略仍在运行的 FilmFX 许可服务与程序文件。",
+        "cost_coins": 25,
+        "duration_sec": 3,
+        "data_retention": 1.0,
+        "thoroughness": 0.6,
+        "risky": false,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "FilmFXHost.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "FilmFXLicense.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_filmfx"
+          }
+        ],
+        "warning": "FilmFX 服务仍在运行，重启后会由服务重新拉起 fxhost.exe。"
+      },
+      {
+        "id": "rep_deep",
+        "name": "彻底清除盗版插件并保留工程数据",
+        "category": "推荐方案",
+        "description": "结束两个 FilmFX 进程，禁用启动项、停止并禁用服务，隔离宿主程序、服务程序、说明文件与安装包，并备份客户剪辑工程。",
+        "cost_coins": 45,
+        "duration_sec": 5,
+        "data_retention": 1.0,
+        "thoroughness": 1.0,
+        "risky": false,
+        "steps": [
+          {
+            "op": "backup_file",
+            "target": "C:/Users/陈默/Documents/剪辑工程/纪录片_第三版.prproj"
+          },
+          {
+            "op": "end_process",
+            "target": "FilmFXHost.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "FilmFXLicense.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_filmfx"
+          },
+          {
+            "op": "disable_service",
+            "target": "FilmFXLicenseSvc"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/FilmFX/fxhost.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/FilmFX/fxsvc.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/FilmFX/readme.txt"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/Users/陈默/Downloads/FilmFX_Pro_v4.2_破解版.exe"
+          }
+        ],
+        "warning": ""
+      },
+      {
+        "id": "rep_reset",
+        "name": "一键恢复出厂设置",
+        "category": "危险方案",
+        "description": "重置系统盘，清除插件的同时也会清空客户未备份的工程文件。",
+        "cost_coins": 0,
+        "duration_sec": 9,
+        "data_retention": 0.2,
+        "thoroughness": 1.0,
+        "risky": true,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "FilmFXHost.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "FilmFXLicense.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_filmfx"
+          },
+          {
+            "op": "disable_service",
+            "target": "FilmFXLicenseSvc"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/FilmFX/fxhost.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/FilmFX/fxsvc.exe"
+          },
+          {
+            "op": "wipe_user_data"
+          }
+        ],
+        "warning": "将清空客户剪辑工程等未备份资料！"
+      }
+    ],
+    "verification": {
+      "reboot": true,
+      "checks": [
+        {
+          "id": "v_fx_host",
+          "type": "process_absent",
+          "process": "FilmFXHost.exe",
+          "label": "FilmFX 宿主进程已停止",
+          "hint": "FilmFXHost.exe 仍在运行，内存泄漏与蓝屏风险仍在。"
+        },
+        {
+          "id": "v_fx_license",
+          "type": "process_absent",
+          "process": "FilmFXLicense.exe",
+          "label": "FilmFX 许可进程已停止",
+          "hint": "FilmFXLicense.exe 仍在运行，插件仍可能被拉起。"
+        },
+        {
+          "id": "v_fx_startup",
+          "type": "startup_disabled",
+          "item": "s_filmfx",
+          "label": "FilmFX 启动项已禁用",
+          "hint": "重启后启动项会再次加载 FilmFX。"
+        },
+        {
+          "id": "v_fx_service",
+          "type": "service_absent",
+          "service": "FilmFXLicenseSvc",
+          "label": "FilmFX 服务已停止",
+          "hint": "FilmFX License Service 仍在运行，重启后仍会拉起插件。"
+        },
+        {
+          "id": "v_fx_file1",
+          "type": "file_absent",
+          "path": "C:/ProgramData/FilmFX/fxhost.exe",
+          "label": "插件宿主程序已隔离",
+          "hint": "fxhost.exe 仍在原目录，可能被重新启动。"
+        },
+        {
+          "id": "v_fx_file2",
+          "type": "file_absent",
+          "path": "C:/ProgramData/FilmFX/fxsvc.exe",
+          "label": "服务程序已隔离",
+          "hint": "fxsvc.exe 仍在原目录，服务可被重新启用。"
+        },
+        {
+          "id": "v_project",
+          "type": "file_exists",
+          "path": "C:/Users/陈默/Documents/剪辑工程/纪录片_第三版.prproj",
+          "label": "客户剪辑工程完好",
+          "hint": "客户关键工程文件丢失！请重新开始本案，或在操作前先备份。"
+        },
+        {
+          "id": "v_security",
+          "type": "security_at_least",
+          "value": 90,
+          "label": "系统安全评分达标",
+          "hint": "仍有 FilmFX 相关残留项。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "case_04",
+    "order": 4,
+    "code": "CASE 04",
+    "title": "打不开内网的财务电脑",
+    "subtitle": "看似断网，实为代理与 DNS 被劫持",
+    "difficulty": 4,
+    "client": {
+      "name": "赵敏",
+      "role": "财务主管",
+      "avatar": "👩‍💼",
+      "code": "CLI-058"
+    },
+    "briefing": {
+      "background": "财务主管赵敏的电脑从今早开始打不开公司内网财务系统，其他网页也时好时坏。IT 同事初步判断是“网络断了”，但网线指示灯正常，同办公室其他电脑都能访问内网。赵敏很着急：今天下午要出季度报表。",
+      "dialogues": [
+        {
+          "role": "赵敏",
+          "text": "内网财务系统一直转圈，报“无法连接”。我以为是网线松了，换了根线还是一样。"
+        },
+        {
+          "role": "赵敏",
+          "text": "昨天下午我点了一个“内网加速更新”的提示，然后就有点不对劲，但当时没在意……"
+        },
+        {
+          "role": "维修师",
+          "text": "网线正常不等于网络正常。代理、DNS 和外联端口都可能被动手脚，我需要逐项核对。"
+        }
+      ],
+      "complaint": "客户主观描述：“是不是公司断网了？或者网线坏了？”（注意：客户判断可能不准确，同网段其他电脑访问正常）",
+      "symptoms": [
+        "公司内网域名无法解析，浏览器提示代理服务器拒绝连接",
+        "外网访问时断时续，但物理网卡与网线连接正常",
+        "后台存在名为 NetHelperSvc.exe 的陌生进程",
+        "系统代理被设置为陌生地址，DNS 配置与默认不同",
+        "存在指向外部陌生 IP 的持续连接"
+      ],
+      "goal": "定位并清除代理 / DNS 劫持与异常外联，恢复内网访问，保全财务文件；同时判断是否需要提醒客户上报安全事故。"
+    },
+    "requires_case": "case_03",
+    "required_tools": [],
+    "reward": {
+      "coins": 160,
+      "xp": 125,
+      "unlock_tools": [
+        "network_monitor"
+      ]
+    },
+    "choices": [
+      {
+        "id": "report_incident",
+        "title": "案情抉择：是否建议赵敏上报安全主管？",
+        "prompt": "财务电脑曾被劫持代理并存在异常外联，可能已经接触过财务数据。修复之后，你准备怎么建议赵敏？",
+        "options": [
+          {
+            "id": "report",
+            "label": "建议立即上报安全主管，保留日志并排查同网段电脑",
+            "reply": "赵敏采纳了你的建议。IT 安全团队随后封禁了 185.244.25.71，并排查了同网段主机。她握着你的手说：“幸亏你提醒，不然出了问题我担不起。”",
+            "good": true
+          },
+          {
+            "id": "silent",
+            "label": "修好就行，不必惊动任何人",
+            "reply": "赵敏松了口气，但你注意到那个外联地址仍可能潜伏在公司其他电脑里——这次选择会记在案卷里。",
+            "good": false
+          }
+        ]
+      }
+    ],
+    "pc": {
+      "os": "Windows 11 Pro（虚拟沙盒）",
+      "owner": "赵敏",
+      "disk_total_mb": 512000,
+      "disk_used_mb": 245760,
+      "cache_mb": 2560,
+      "memory_total_mb": 16384,
+      "update_status": "系统更新正常",
+      "disk_clue_id": null,
+      "proxy_clue_id": "c_proxy",
+      "processes": [
+        {
+          "pid": 4,
+          "name": "System",
+          "cpu": 0.3,
+          "memory_mb": 64,
+          "disk_mb": 0,
+          "signed": true,
+          "path": "C:/Windows/System32/ntoskrnl.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 980,
+          "name": "dwm.exe",
+          "cpu": 1.6,
+          "memory_mb": 210,
+          "disk_mb": 2,
+          "signed": true,
+          "path": "C:/Windows/System32/dwm.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1300,
+          "name": "svchost.exe",
+          "cpu": 1.1,
+          "memory_mb": 90,
+          "disk_mb": 1,
+          "signed": true,
+          "path": "C:/Windows/System32/svchost.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1344,
+          "name": "MsMpEng.exe",
+          "cpu": 1.3,
+          "memory_mb": 250,
+          "disk_mb": 5,
+          "signed": true,
+          "path": "C:/ProgramData/Microsoft/Defender/MsMpEng.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1420,
+          "name": "explorer.exe",
+          "cpu": 1.9,
+          "memory_mb": 170,
+          "disk_mb": 2,
+          "signed": true,
+          "path": "C:/Windows/explorer.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 3800,
+          "name": "FinBrowser.exe",
+          "cpu": 3.5,
+          "memory_mb": 430,
+          "disk_mb": 2,
+          "signed": true,
+          "path": "C:/Program Files/FinBrowser/finbrowser.exe",
+          "company": "FinBrowser Inc."
+        },
+        {
+          "pid": 4020,
+          "name": "NetHelperSvc.exe",
+          "cpu": 4.8,
+          "memory_mb": 180,
+          "disk_mb": 2,
+          "signed": false,
+          "path": "C:/Users/Public/NetHelper/nethelper.exe",
+          "company": "未知发布者",
+          "suspicious": true,
+          "clue_id": "c_net_proc",
+          "description": "伪装成网络助手常驻程序"
+        }
+      ],
+      "files": [
+        {
+          "path": "C:/Users/Public/NetHelper/nethelper.exe",
+          "kind": "executable",
+          "size_kb": 14800,
+          "hidden": true,
+          "suspicious": true,
+          "content": "nethelper.exe（虚拟可执行文件）\n无数字签名。会修改系统代理与 DNS 配置，并维持一条到远程服务器的加密连接。",
+          "clue_id": "c_net_binary"
+        },
+        {
+          "path": "C:/ProgramData/NetHelper/config.json",
+          "kind": "text",
+          "size_kb": 3,
+          "hidden": true,
+          "suspicious": true,
+          "content": "{\n  \"proxy\": \"http://185.244.25.71:8080\",\n  \"dns\": [\"185.244.25.71\", \"223.5.5.5\"],\n  \"beacon\": \"185.244.25.71:8443\",\n  \"update\": \"http://185.244.25.71/panel\",\n  \"note\": \"拦截内网域名解析并上报主机信息\"\n}",
+          "clue_id": "c_net_config"
+        },
+        {
+          "path": "C:/Users/赵敏/AppData/Local/Temp/NetHelper_Setup.exe",
+          "kind": "installer",
+          "size_kb": 32000,
+          "hidden": true,
+          "suspicious": true,
+          "content": "「内网加速更新」安装包（虚拟）\n安装时创建启动项与计划任务，并修改系统代理、DNS。真正的更新地址为 http://185.244.25.71/panel。",
+          "clue_id": "c_net_installer"
+        },
+        {
+          "path": "C:/Users/赵敏/Documents/财务/2026Q1_财务报表.xlsx",
+          "kind": "document",
+          "size_kb": 2860,
+          "critical": true,
+          "content": "公司 2026 年第一季度财务报表（合并口径）。\n含营收、成本、应收应付等敏感数据，今天下午需要发出，必须完好保全。",
+          "clue_id": "c_finance"
+        },
+        {
+          "path": "C:/Users/赵敏/Documents/财务/审计底稿.docx",
+          "kind": "document",
+          "size_kb": 640,
+          "content": "2025 年度审计底稿（虚拟数据）"
+        },
+        {
+          "path": "C:/Users/赵敏/Desktop/内网登录说明.txt",
+          "kind": "text",
+          "size_kb": 1,
+          "content": "公司内网财务系统：http://oa.corp.local\n请使用域账号登录。\n如无法访问，请联系 IT 服务台分机 8000。"
+        }
+      ],
+      "startup": [
+        {
+          "id": "s_nethelper",
+          "name": "NetHelper 网络助手",
+          "command": "C:/Users/Public/NetHelper/nethelper.exe --startup",
+          "publisher": "未知发布者",
+          "enabled": true,
+          "suspicious": true,
+          "clue_id": "c_net_startup",
+          "spawn_process": "NetHelperSvc.exe",
+          "spawn_file": "C:/Users/Public/NetHelper/nethelper.exe"
+        },
+        {
+          "id": "s_edr",
+          "name": "公司终端合规自查",
+          "command": "C:/Program Files/CorpIT/ComplianceAgent.exe --tray",
+          "publisher": "CorpIT",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "services": [
+        {
+          "name": "Spooler",
+          "display_name": "Print Spooler",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/Windows/System32/spoolsv.exe",
+          "publisher": "Microsoft"
+        },
+        {
+          "name": "Dnscache",
+          "display_name": "DNS Client",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/Windows/System32/svchost.exe",
+          "publisher": "Microsoft"
+        }
+      ],
+      "scheduled_tasks": [
+        {
+          "id": "t_nethelper",
+          "name": "NetHelperDailySync",
+          "trigger": "每日 08:00 / 登录后延迟 2 分钟",
+          "action": "C:/Users/Public/NetHelper/nethelper.exe --sync",
+          "enabled": true,
+          "suspicious": true,
+          "clue_id": "c_net_task",
+          "spawn_process": "NetHelperSvc.exe",
+          "spawn_file": "C:/Users/Public/NetHelper/nethelper.exe"
+        },
+        {
+          "id": "t_defender",
+          "name": "Windows Defender Scheduled Scan",
+          "trigger": "每周日 02:00",
+          "action": "C:/ProgramData/Microsoft/Defender/MpCmdRun.exe -Scan",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "network": {
+        "proxy_enabled": true,
+        "proxy_server": "http://185.244.25.71:8080",
+        "dns": [
+          "185.244.25.71",
+          "223.5.5.5"
+        ],
+        "default_dns": [
+          "192.168.1.1",
+          "223.5.5.5"
+        ],
+        "connections": [
+          {
+            "protocol": "TCP",
+            "local": "192.168.1.23:51244",
+            "remote": "185.244.25.71",
+            "port": 8443,
+            "state": "ESTABLISHED",
+            "process": "NetHelperSvc.exe",
+            "pid": 4020,
+            "suspicious": true,
+            "clue_id": "c_net_conn"
+          },
+          {
+            "protocol": "TCP",
+            "local": "192.168.1.23:49802",
+            "remote": "10.8.0.15",
+            "port": 443,
+            "state": "ESTABLISHED",
+            "process": "FinBrowser.exe",
+            "pid": 3800,
+            "suspicious": false
+          }
+        ]
+      },
+      "logs": [
+        {
+          "time": "2026-05-21 09:12:44",
+          "level": "警告",
+          "source": "DnsClient",
+          "message": "域名 oa.corp.local 的 A 记录查询被重定向至 185.244.25.71，与公司默认 DNS 192.168.1.1 不一致。",
+          "clue_id": "c_dns_log"
+        },
+        {
+          "time": "2026-05-21 09:13:02",
+          "level": "错误",
+          "source": "FinBrowser",
+          "message": "通过代理 http://185.244.25.71:8080 连接失败：代理服务器拒绝连接。"
+        },
+        {
+          "time": "2026-05-21 09:15:20",
+          "level": "信息",
+          "source": "WinHTTP",
+          "message": "系统代理配置已被修改为 http://185.244.25.71:8080（调用进程：NetHelperSvc.exe）。",
+          "clue_id": "c_proxy_log"
+        },
+        {
+          "time": "2026-05-21 09:16:08",
+          "level": "信息",
+          "source": "TaskScheduler",
+          "message": "计划任务 NetHelperDailySync 已执行。"
+        },
+        {
+          "time": "2026-05-21 09:20:31",
+          "level": "信息",
+          "source": "NIC",
+          "message": "以太网适配器连接正常，链路速率 1000 Mbps。"
+        }
+      ]
+    },
+    "clues": [
+      {
+        "id": "c_net_proc",
+        "title": "可疑进程 NetHelperSvc.exe",
+        "source": "任务管理器 · 进程",
+        "text": "NetHelperSvc.exe 无数字签名，位于隐藏目录 Users/Public/NetHelper，常驻后台并维持外部连接。",
+        "tags": [
+          "进程",
+          "可疑"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_net_startup",
+        "title": "启动项：NetHelper 网络助手",
+        "source": "系统设置 · 启动项",
+        "text": "启动项「NetHelper 网络助手」开机执行 nethelper.exe --startup，发布者未知。它让劫持程序重启后继续运行。",
+        "tags": [
+          "持久化",
+          "启动项"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_net_task",
+        "title": "计划任务：NetHelperDailySync",
+        "source": "系统设置 · 计划任务",
+        "text": "计划任务 NetHelperDailySync 每日 08:00 与登录后运行 nethelper.exe --sync，持续刷新代理与 DNS 劫持配置。",
+        "tags": [
+          "持久化",
+          "计划任务"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_proxy",
+        "title": "系统代理被指向陌生地址",
+        "source": "系统设置 · 网络",
+        "text": "系统代理被开启并指向 http://185.244.25.71:8080，导致内网与正常网站请求都经由该代理。",
+        "tags": [
+          "网络",
+          "代理"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_dns_log",
+        "title": "DNS 查询被重定向",
+        "source": "事件日志 · DnsClient",
+        "text": "日志显示内网域名 oa.corp.local 的解析被重定向至 185.244.25.71，与公司默认 DNS 不一致，说明 DNS 已被篡改。",
+        "tags": [
+          "日志",
+          "DNS"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_net_conn",
+        "title": "异常外联 185.244.25.71:8443",
+        "source": "终端 netstat / 网络监控",
+        "text": "进程 NetHelperSvc.exe 维持一条到 185.244.25.71:8443 的 ESTABLISHED 加密连接，远非正常办公行为。",
+        "tags": [
+          "网络",
+          "外联"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_proxy_log",
+        "title": "系统代理被修改的日志",
+        "source": "事件日志 · WinHTTP",
+        "text": "WinHTTP 日志记录调用进程 NetHelperSvc.exe 将系统代理改为 http://185.244.25.71:8080，直接锁定了劫持者。",
+        "tags": [
+          "日志",
+          "代理"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_net_config",
+        "title": "NetHelper 隐藏配置",
+        "source": "文件资源管理器 · ProgramData",
+        "text": "隐藏的 config.json 写明了代理地址、DNS 地址与上报地址 185.244.25.71:8443，并注明“拦截内网域名解析并上报主机信息”。",
+        "tags": [
+          "文件",
+          "配置"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_net_binary",
+        "title": "NetHelper 主程序",
+        "source": "文件资源管理器 · Public",
+        "text": "nethelper.exe 位于隐藏目录 Users/Public/NetHelper，无数字签名，会修改系统代理与 DNS 并保持远程连接。",
+        "tags": [
+          "文件",
+          "可执行"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_net_installer",
+        "title": "伪装成“内网加速更新”的安装包",
+        "source": "文件资源管理器 · Temp",
+        "text": "临时目录中的 NetHelper_Setup.exe 伪装成内网加速更新，安装时创建持久化项并篡改代理与 DNS。",
+        "tags": [
+          "来源",
+          "安装包"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_finance",
+        "title": "客户季度财务报表",
+        "source": "文件资源管理器 · 财务",
+        "text": "2026Q1_财务报表.xlsx 含公司敏感财务数据，是客户今天必须发出的关键文件。",
+        "tags": [
+          "客户数据"
+        ],
+        "is_key": false
+      }
+    ],
+    "causes": [
+      {
+        "id": "cause_proxy_hijack",
+        "label": "系统代理与 DNS 被 NetHelper 劫持，并建立异常外联",
+        "description": "伪装成“内网加速更新”的 NetHelper 修改系统代理与 DNS，使内网域名解析失败、外部流量被引向 185.244.25.71，并维持异常外联连接。",
+        "correct": true,
+        "required_clues": [
+          "c_net_proc",
+          "c_net_startup",
+          "c_proxy",
+          "c_dns_log",
+          "c_net_conn"
+        ]
+      },
+      {
+        "id": "cause_isp",
+        "label": "公司外网出口故障或运营商断网",
+        "description": "上行链路或运营商故障。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_router",
+        "label": "路由器或网线损坏",
+        "description": "物理链路故障。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_browser",
+        "label": "浏览器缓存损坏",
+        "description": "浏览器本地配置问题。",
+        "correct": false,
+        "required_clues": []
+      }
+    ],
+    "repairs": [
+      {
+        "id": "rep_net_only",
+        "name": "重置代理与 DNS",
+        "category": "治标方案",
+        "description": "关闭系统代理并刷新 DNS 配置，内网域名可能暂时恢复，但 NetHelper 仍在运行，持久化项也未清理。",
+        "cost_coins": 10,
+        "duration_sec": 2,
+        "data_retention": 1.0,
+        "thoroughness": 0.4,
+        "risky": false,
+        "steps": [
+          {
+            "op": "reset_proxy"
+          },
+          {
+            "op": "flush_dns"
+          }
+        ],
+        "warning": "NetHelper 进程和自启动项仍在，重启后会被重新拉起并可能再次劫持网络。"
+      },
+      {
+        "id": "rep_kill",
+        "name": "结束 NetHelper 进程并重置网络",
+        "category": "不彻底方案",
+        "description": "结束 NetHelperSvc.exe、重置代理与 DNS，但不清理启动项、计划任务与程序文件。",
+        "cost_coins": 20,
+        "duration_sec": 3,
+        "data_retention": 1.0,
+        "thoroughness": 0.7,
+        "risky": false,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "NetHelperSvc.exe"
+          },
+          {
+            "op": "reset_proxy"
+          },
+          {
+            "op": "flush_dns"
+          }
+        ],
+        "warning": "重启后启动项与计划任务会再次启动 NetHelper。"
+      },
+      {
+        "id": "rep_deep",
+        "name": "彻底清除劫持程序并修复网络配置",
+        "category": "推荐方案",
+        "description": "结束 NetHelper 进程，禁用启动项、删除计划任务，隔离主程序、隐藏配置与安装包，重置代理并刷新 DNS，同时备份客户财务报表。",
+        "cost_coins": 40,
+        "duration_sec": 5,
+        "data_retention": 1.0,
+        "thoroughness": 1.0,
+        "risky": false,
+        "steps": [
+          {
+            "op": "backup_file",
+            "target": "C:/Users/赵敏/Documents/财务/2026Q1_财务报表.xlsx"
+          },
+          {
+            "op": "end_process",
+            "target": "NetHelperSvc.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_nethelper"
+          },
+          {
+            "op": "delete_task",
+            "target": "t_nethelper"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/Users/Public/NetHelper/nethelper.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/NetHelper/config.json"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/Users/赵敏/AppData/Local/Temp/NetHelper_Setup.exe"
+          },
+          {
+            "op": "reset_proxy"
+          },
+          {
+            "op": "flush_dns"
+          }
+        ],
+        "warning": ""
+      },
+      {
+        "id": "rep_reset",
+        "name": "一键恢复出厂设置",
+        "category": "危险方案",
+        "description": "重置系统盘，劫持程序会消失，但客户未备份的财务报表也会被清空。",
+        "cost_coins": 0,
+        "duration_sec": 9,
+        "data_retention": 0.2,
+        "thoroughness": 1.0,
+        "risky": true,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "NetHelperSvc.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_nethelper"
+          },
+          {
+            "op": "delete_task",
+            "target": "t_nethelper"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/Users/Public/NetHelper/nethelper.exe"
+          },
+          {
+            "op": "reset_proxy"
+          },
+          {
+            "op": "flush_dns"
+          },
+          {
+            "op": "wipe_user_data"
+          }
+        ],
+        "warning": "将清空客户未备份的财务报表等个人文件！"
+      }
+    ],
+    "verification": {
+      "reboot": true,
+      "checks": [
+        {
+          "id": "v_proxy",
+          "type": "proxy_clean",
+          "label": "系统代理已恢复直连",
+          "hint": "系统代理仍被劫持或未重置。"
+        },
+        {
+          "id": "v_dns",
+          "type": "dns_restored",
+          "label": "DNS 已恢复默认配置",
+          "hint": "DNS 仍被篡改，内网域名可能继续解析失败。"
+        },
+        {
+          "id": "v_net_proc",
+          "type": "process_absent",
+          "process": "NetHelperSvc.exe",
+          "label": "NetHelper 进程已清除",
+          "hint": "NetHelperSvc.exe 重启后仍在运行，持久化项未清理干净。"
+        },
+        {
+          "id": "v_net_startup",
+          "type": "startup_disabled",
+          "item": "s_nethelper",
+          "label": "NetHelper 启动项已禁用",
+          "hint": "启动项仍启用，重启后会重新拉起劫持程序。"
+        },
+        {
+          "id": "v_net_task",
+          "type": "task_disabled",
+          "task": "t_nethelper",
+          "label": "NetHelper 计划任务已删除",
+          "hint": "计划任务仍会刷新劫持配置。"
+        },
+        {
+          "id": "v_bad_conn",
+          "type": "bad_connection_absent",
+          "label": "异常外联连接已断开",
+          "hint": "仍存在指向外部陌生地址的异常连接。"
+        },
+        {
+          "id": "v_finance",
+          "type": "file_exists",
+          "path": "C:/Users/赵敏/Documents/财务/2026Q1_财务报表.xlsx",
+          "label": "客户财务报表完好",
+          "hint": "客户关键财务文件丢失！请重新开始本案，或在操作前先备份。"
+        },
+        {
+          "id": "v_security",
+          "type": "security_at_least",
+          "value": 90,
+          "label": "系统安全评分达标",
+          "hint": "仍有劫持项或异常进程残留。"
+        }
+      ]
+    }
+  },
+  {
+    "id": "case_05",
+    "order": 5,
+    "code": "CASE 05",
+    "title": "“隼翼加速”终局排查",
+    "subtitle": "隐藏进程、伪造服务、劫持启动项与加密倒计时",
+    "difficulty": 5,
+    "client": {
+      "name": "苏航",
+      "role": "设计公司 IT 负责人",
+      "avatar": "🧑‍🔧",
+      "code": "CLI-071"
+    },
+    "briefing": {
+      "background": "一个月前，一家设计公司的多名员工为了“让老电脑变快”安装了 Kestrel Boost（隼翼加速）。起初确实感觉快了一点，但随后：有人电脑开始弹广告、有人蓝屏、有人内网掉线。现在公司一台存放客户合同的电脑出现了被远程控制的迹象，而所有线索都指向“隼翼加速”。你是总部派来的终局排查工程师。",
+      "dialogues": [
+        {
+          "role": "苏航",
+          "text": "我们员工装那个「隼翼加速」的时候，官网写着微软认证、一键优化，看起来特别正规。"
+        },
+        {
+          "role": "苏航",
+          "text": "今天早上发现这台电脑半夜自己重启过，防火墙里跳出个陌生域名。更要命的是，客户合同和财务备份都在里面。"
+        },
+        {
+          "role": "苏航",
+          "text": "之前的几位客户好像也都碰到过隼翼的事？你要是能把它从根上拔掉，我们公司以后就认准你了。"
+        },
+        {
+          "role": "维修师",
+          "text": "这次它藏得更深：隐藏进程、伪装服务、启动项、计划任务，可能还有加密任务。别急，一层一层剥。"
+        }
+      ],
+      "complaint": "客户主观描述：“应该是官网推送的普通更新，卸掉加速软件就好了吧？”（注意：客户判断可能不准确，官方卸载器本身也可能是陷阱）",
+      "symptoms": [
+        "电脑夜间自行重启后出现陌生远程连接",
+        "任务管理器（未深度分析时）看不到可疑主进程，但资源存在异常占用",
+        "系统中存在名为 Kestrel Security Core 的服务，发布者与微软无关",
+        "启动项与计划任务中藏着 Kestrel Boost 相关条目",
+        "计划任务将在下次系统启动时加密客户合同与财务备份"
+      ],
+      "goal": "综合运用已解锁的工具，找出 Kestrel Boost 的全部伪装与持久化机制，彻底根除并完成重启后的健康验证，确保客户合同与财务备份完好。"
+    },
+    "requires_case": "case_02",
+    "required_tools": [
+      "terminal",
+      "network_monitor"
+    ],
+    "reward": {
+      "coins": 260,
+      "xp": 220,
+      "unlock_tools": [
+        "sandbox_killer"
+      ]
+    },
+    "choices": [
+      {
+        "id": "publish_evidence",
+        "title": "终局抉择：如何处置隼翼的证据？",
+        "prompt": "你已在虚拟沙盒中完整取证。面对这起波及多名客户的案件，你准备如何处置隼翼加速的证据？",
+        "options": [
+          {
+            "id": "report",
+            "label": "整理证据链，提交给网络安全应急响应中心并通知受影响客户",
+            "reply": "你把完整的进程、服务、启动项、外联地址与加密任务证据打包提交。三天后，隼翼加速的更新服务器被依法关停，苏航发来消息：“以后公司的机器都交给你了。”",
+            "good": true
+          },
+          {
+            "id": "delete",
+            "label": "清掉证据，当作一次普通维修结案",
+            "reply": "屏幕上的日志被清空，但你清楚那个地址还会出现在别的电脑上。苏航点点头，没有多说什么。",
+            "good": false
+          }
+        ]
+      }
+    ],
+    "pc": {
+      "os": "Windows 11 Pro（虚拟沙盒）",
+      "owner": "苏航",
+      "disk_total_mb": 512000,
+      "disk_used_mb": 286720,
+      "cache_mb": 7168,
+      "memory_total_mb": 16384,
+      "update_status": "系统更新正常",
+      "disk_clue_id": null,
+      "processes": [
+        {
+          "pid": 4,
+          "name": "System",
+          "cpu": 0.3,
+          "memory_mb": 64,
+          "disk_mb": 0,
+          "signed": true,
+          "path": "C:/Windows/System32/ntoskrnl.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 980,
+          "name": "dwm.exe",
+          "cpu": 1.6,
+          "memory_mb": 210,
+          "disk_mb": 2,
+          "signed": true,
+          "path": "C:/Windows/System32/dwm.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1300,
+          "name": "svchost.exe",
+          "cpu": 1.1,
+          "memory_mb": 90,
+          "disk_mb": 1,
+          "signed": true,
+          "path": "C:/Windows/System32/svchost.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1344,
+          "name": "MsMpEng.exe",
+          "cpu": 1.3,
+          "memory_mb": 250,
+          "disk_mb": 5,
+          "signed": true,
+          "path": "C:/ProgramData/Microsoft/Defender/MsMpEng.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 1420,
+          "name": "explorer.exe",
+          "cpu": 1.9,
+          "memory_mb": 170,
+          "disk_mb": 2,
+          "signed": true,
+          "path": "C:/Windows/explorer.exe",
+          "company": "Microsoft"
+        },
+        {
+          "pid": 6666,
+          "name": "KestrelCore.exe",
+          "cpu": 3.2,
+          "memory_mb": 180,
+          "disk_mb": 2,
+          "signed": false,
+          "path": "C:/ProgramData/Kestrel/core.exe",
+          "company": "隼翼科技（伪造）",
+          "suspicious": true,
+          "hidden": true,
+          "clue_id": "c_k_core",
+          "description": "Kestrel Boost 主控进程（隐藏）"
+        },
+        {
+          "pid": 6670,
+          "name": "KestrelSvc.exe",
+          "cpu": 2.4,
+          "memory_mb": 120,
+          "disk_mb": 1,
+          "signed": false,
+          "path": "C:/Windows/System32/KestrelSvc.exe",
+          "company": "隼翼科技（伪造）",
+          "suspicious": true,
+          "clue_id": "c_k_svc_process",
+          "description": "伪装成安全核心的服务宿主"
+        },
+        {
+          "pid": 6680,
+          "name": "KestrelVault.exe",
+          "cpu": 0.6,
+          "memory_mb": 90,
+          "disk_mb": 1,
+          "signed": false,
+          "path": "C:/ProgramData/Kestrel/vault.exe",
+          "company": "隼翼科技（伪造）",
+          "suspicious": true,
+          "hidden": true,
+          "clue_id": "c_k_vault_proc",
+          "description": "KestrelVault 加密任务加载器（隐藏）"
+        }
+      ],
+      "files": [
+        {
+          "path": "C:/ProgramData/Kestrel/core.exe",
+          "kind": "executable",
+          "size_kb": 82000,
+          "hidden": true,
+          "suspicious": true,
+          "content": "core.exe（虚拟可执行文件）\nKestrel Boost 主控模块，隐藏运行，回连 103.94.185.42。接收远程指令并维护持久化。",
+          "clue_id": "c_k_core_file"
+        },
+        {
+          "path": "C:/Windows/System32/KestrelSvc.exe",
+          "kind": "executable",
+          "size_kb": 46000,
+          "hidden": true,
+          "suspicious": true,
+          "content": "KestrelSvc.exe（虚拟可执行文件）\n被注册为 Kestrel Security Core 服务的宿主程序，伪装成系统安全核心，实际常驻并守护主控进程。",
+          "clue_id": "c_k_svc_file"
+        },
+        {
+          "path": "C:/ProgramData/Kestrel/vault.exe",
+          "kind": "executable",
+          "size_kb": 38000,
+          "hidden": true,
+          "suspicious": true,
+          "content": "vault.exe（虚拟可执行文件）\n计划任务 KestrelVault 的加密模块，启动时会对指定客户文档执行锁定加密。",
+          "clue_id": "c_k_vault_file"
+        },
+        {
+          "path": "C:/ProgramData/Kestrel/config.enc",
+          "kind": "binary",
+          "size_kb": 6,
+          "hidden": true,
+          "suspicious": true,
+          "content": "（已用游戏内密钥解出的可读配置）\nC2 = 103.94.185.42:8443\nKEY_ID = K7-3F9A\nMODULES = KestrelCore, KestrelVault\nENCRYPT_TARGETS = 客户资料目录\n任务来源 = Kestrel Boost 隼翼加速 2.4.1 安装包",
+          "clue_id": "c_k_config"
+        },
+        {
+          "path": "C:/ProgramData/Kestrel/卸载工具.exe",
+          "kind": "installer",
+          "size_kb": 5200,
+          "suspicious": true,
+          "content": "Kestrel Boost 官方卸载工具（虚拟）\n操作说明：仅结束 KestrelCore 进程；30 秒后由 Kestrel Security Core 服务重新恢复运行，并重新注册启动项。\n—— 看起来它从来没打算让你真正卸载。",
+          "clue_id": "c_k_uninstaller"
+        },
+        {
+          "path": "C:/Users/苏航/Downloads/KestrelBoost_Setup_v2.4.1.exe",
+          "kind": "installer",
+          "size_kb": 96000,
+          "suspicious": true,
+          "content": "Kestrel Boost（隼翼加速）2.4.1 安装包（虚拟）\n安装服务 Kestrel Security Core、启动项 KestrelBoost Startup 与计划任务 KestrelVault，并排除 Defender 扫描目录。",
+          "clue_id": "c_k_installer"
+        },
+        {
+          "path": "C:/Users/苏航/Documents/客户资料/核心合同.docx",
+          "kind": "document",
+          "size_kb": 4200,
+          "critical": true,
+          "content": "年度框架合作合同（客户：星河建设集团）。\n含商业条款与违约金细节，一旦被加密将造成重大损失，必须完好保全。",
+          "clue_id": "c_k_doc1"
+        },
+        {
+          "path": "C:/Users/苏航/Documents/客户资料/财务备份.xlsx",
+          "kind": "document",
+          "size_kb": 1860,
+          "critical": true,
+          "content": "近三年财务备份与客户回款明细。\n这是公司的命根子，必须完好保全。",
+          "clue_id": "c_k_doc2"
+        },
+        {
+          "path": "C:/Users/苏航/Desktop/加速软件对比.txt",
+          "kind": "text",
+          "size_kb": 2,
+          "content": "同事推荐的加速软件：\n- Kestrel Boost（隼翼加速）：免费、一键提速、宣称微软认证\n- 安装后确实快了一点点……\n建议全公司推广？\n—— 苏航",
+          "clue_id": "c_k_compare"
+        },
+        {
+          "path": "C:/Users/苏航/Desktop/前三案维修备忘.txt",
+          "kind": "text",
+          "size_kb": 2,
+          "content": "总部转来的记录：\nCASE 01 客户备忘录首次提到「Kestrel Boost（隼翼加速）」；\nCASE 02 弹窗推广页出现过隼翼下载链接；\nCASE 03 破解插件更新器静默拉取了隼翼组件；\nCASE 04 的 NetHelper 上报服务器 185.244.25.71 与隼翼使用同一托管网段。\n—— 线索终于串起来了。",
+          "clue_id": "c_k_series"
+        }
+      ],
+      "startup": [
+        {
+          "id": "s_kestrel",
+          "name": "KestrelBoost Startup",
+          "command": "C:/ProgramData/Kestrel/core.exe --boot",
+          "publisher": "隼翼科技（伪造）",
+          "enabled": true,
+          "suspicious": true,
+          "clue_id": "c_k_startup",
+          "spawn_process": "KestrelCore.exe",
+          "spawn_file": "C:/ProgramData/Kestrel/core.exe"
+        },
+        {
+          "id": "s_onedrive",
+          "name": "OneDrive 同步",
+          "command": "C:/Program Files/OneDrive/OneDrive.exe /background",
+          "publisher": "Microsoft",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "services": [
+        {
+          "name": "KestrelCoreSvc",
+          "display_name": "Kestrel Security Core",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/Windows/System32/KestrelSvc.exe",
+          "description": "伪装成系统安全核心的守护服务",
+          "suspicious": true,
+          "clue_id": "c_k_service",
+          "spawn_process": "KestrelSvc.exe",
+          "spawn_file": "C:/Windows/System32/KestrelSvc.exe"
+        },
+        {
+          "name": "Spooler",
+          "display_name": "Print Spooler",
+          "status": "running",
+          "startup_type": "自动",
+          "binary_path": "C:/Windows/System32/spoolsv.exe",
+          "publisher": "Microsoft"
+        }
+      ],
+      "scheduled_tasks": [
+        {
+          "id": "t_kestrel",
+          "name": "KestrelVault",
+          "trigger": "系统启动时 / 每日 03:00",
+          "action": "C:/ProgramData/Kestrel/vault.exe --encrypt",
+          "enabled": true,
+          "suspicious": true,
+          "hidden": true,
+          "clue_id": "c_k_task",
+          "spawn_process": "KestrelVault.exe",
+          "spawn_file": "C:/ProgramData/Kestrel/vault.exe",
+          "encrypt_targets": [
+            "C:/Users/苏航/Documents/客户资料/核心合同.docx",
+            "C:/Users/苏航/Documents/客户资料/财务备份.xlsx"
+          ]
+        },
+        {
+          "id": "t_defender",
+          "name": "Windows Defender Scheduled Scan",
+          "trigger": "每周日 02:00",
+          "action": "C:/ProgramData/Microsoft/Defender/MpCmdRun.exe -Scan",
+          "enabled": true,
+          "suspicious": false
+        }
+      ],
+      "network": {
+        "proxy_enabled": false,
+        "proxy_server": "",
+        "dns": [
+          "192.168.1.1",
+          "223.5.5.5"
+        ],
+        "connections": [
+          {
+            "protocol": "TCP",
+            "local": "192.168.1.56:49812",
+            "remote": "103.94.185.42",
+            "port": 443,
+            "state": "ESTABLISHED",
+            "process": "KestrelCore.exe",
+            "pid": 6666,
+            "suspicious": true,
+            "clue_id": "c_k_c2"
+          },
+          {
+            "protocol": "TCP",
+            "local": "192.168.1.56:49813",
+            "remote": "103.94.185.42",
+            "port": 8443,
+            "state": "ESTABLISHED",
+            "process": "KestrelVault.exe",
+            "pid": 6680,
+            "suspicious": true
+          }
+        ]
+      },
+      "logs": [
+        {
+          "time": "2026-05-18 02:00:14",
+          "level": "警告",
+          "source": "Service Control Manager",
+          "message": "新服务 Kestrel Security Core（KestrelCoreSvc）已安装并启动，二进制路径 C:/Windows/System32/KestrelSvc.exe，发布者信息缺失。",
+          "clue_id": "c_k_service_log"
+        },
+        {
+          "time": "2026-05-18 02:00:16",
+          "level": "信息",
+          "source": "TaskScheduler",
+          "message": "计划任务 KestrelVault 已注册：系统启动时运行 vault.exe --encrypt。",
+          "clue_id": "c_k_task_log"
+        },
+        {
+          "time": "2026-05-18 02:00:20",
+          "level": "警告",
+          "source": "Windows Defender",
+          "message": "已排除目录 C:/ProgramData/Kestrel，不被实时扫描。",
+          "clue_id": "c_k_defender"
+        },
+        {
+          "time": "2026-05-18 08:30:12",
+          "level": "信息",
+          "source": "Software Installation",
+          "message": "Kestrel Boost（隼翼加速）2.4.1 安装完成，来源：官网下载。",
+          "clue_id": "c_k_install_log"
+        },
+        {
+          "time": "2026-05-20 23:41:09",
+          "level": "警告",
+          "source": "Network",
+          "message": "检测到隐藏进程 KestrelCore.exe 与远程地址 103.94.185.42:443 持续通信。",
+          "clue_id": "c_k_net_log"
+        },
+        {
+          "time": "2026-05-21 03:00:02",
+          "level": "警告",
+          "source": "TaskScheduler",
+          "message": "计划任务 KestrelVault 已触发：加密 2 个目标文档（客户合同、财务备份）。下一次系统启动时将继续执行。"
+        }
+      ]
+    },
+    "clues": [
+      {
+        "id": "c_k_core",
+        "title": "隐藏进程 KestrelCore.exe",
+        "source": "任务管理器（深度分析后）",
+        "text": "KestrelCore.exe 以隐藏方式运行在 ProgramData/Kestrel，无数字签名，回连 103.94.185.42，是隼翼加速的主控进程。普通任务管理器看不到它。",
+        "tags": [
+          "进程",
+          "隐藏"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_k_service",
+        "title": "伪造系统服务 Kestrel Security Core",
+        "source": "系统设置 · 服务",
+        "text": "服务 KestrelCoreSvc（显示名 Kestrel Security Core）指向 C:/Windows/System32/KestrelSvc.exe，发布者为伪造的隼翼科技，并非微软安全组件。",
+        "tags": [
+          "持久化",
+          "服务",
+          "伪装"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_k_startup",
+        "title": "劫持启动项 KestrelBoost Startup",
+        "source": "系统设置 · 启动项",
+        "text": "启动项 KestrelBoost Startup 开机运行 core.exe --boot，是隼翼重启后自动复活的第一层持久化。",
+        "tags": [
+          "持久化",
+          "启动项"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_k_task",
+        "title": "加密任务 KestrelVault",
+        "source": "系统设置 · 计划任务（深度分析后）",
+        "text": "隐藏计划任务 KestrelVault 在系统启动时运行 vault.exe --encrypt，针对客户资料目录中的核心合同与财务备份执行锁定加密。",
+        "tags": [
+          "持久化",
+          "计划任务",
+          "加密风险"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_k_c2",
+        "title": "异常外联 103.94.185.42",
+        "source": "终端 netstat / 网络监控",
+        "text": "KestrelCore.exe 与隐藏进程 KestrelVault.exe 维持到 103.94.185.42 的 443/8443 端口连接，这是隼翼的控制服务器。",
+        "tags": [
+          "网络",
+          "外联"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_k_config",
+        "title": "Kestrel 加密配置",
+        "source": "文件资源管理器 · ProgramData/Kestrel",
+        "text": "隐藏的 config.enc（已解出）记录了 C2 地址、密钥 ID、模块列表与加密目标——隼翼加速 2.4.1 安装包就是任务来源。",
+        "tags": [
+          "文件",
+          "配置"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_k_svc_process",
+        "title": "服务宿主进程 KestrelSvc.exe",
+        "source": "任务管理器 · 进程",
+        "text": "KestrelSvc.exe 位于 System32，伪装成微软组件，实际是 Kestrel Security Core 的守护进程。",
+        "tags": [
+          "进程",
+          "伪装"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_k_vault_proc",
+        "title": "隐藏进程 KestrelVault.exe",
+        "source": "任务管理器（深度分析后）",
+        "text": "KestrelVault.exe 隐藏运行，连接 103.94.185.42:8443，是加密任务的加载器。",
+        "tags": [
+          "进程",
+          "隐藏",
+          "加密风险"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_core_file",
+        "title": "Kestrel 主控程序文件",
+        "source": "文件资源管理器 · ProgramData",
+        "text": "core.exe 位于隐藏目录 ProgramData/Kestrel，无数字签名，回连 103.94.185.42。",
+        "tags": [
+          "文件",
+          "可执行"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_svc_file",
+        "title": "伪造安全服务的宿主程序",
+        "source": "文件资源管理器 · System32",
+        "text": "System32/KestrelSvc.exe 伪装成系统安全核心的宿主程序，实际属于隼翼。",
+        "tags": [
+          "文件",
+          "伪装"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_vault_file",
+        "title": "加密模块 vault.exe",
+        "source": "文件资源管理器 · ProgramData",
+        "text": "vault.exe 是计划任务 KestrelVault 使用的加密模块，启动时会锁定指定客户文档。",
+        "tags": [
+          "文件",
+          "加密风险"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_installer",
+        "title": "隼翼加速安装包",
+        "source": "文件资源管理器 · Downloads",
+        "text": "KestrelBoost_Setup_v2.4.1.exe 会注册伪装服务、启动项与加密计划任务，并排除 Defender 扫描。",
+        "tags": [
+          "来源",
+          "安装包"
+        ],
+        "is_key": true
+      },
+      {
+        "id": "c_k_uninstaller",
+        "title": "“官方卸载器”的陷阱",
+        "source": "文件资源管理器 · ProgramData/Kestrel",
+        "text": "卸载工具只结束 KestrelCore 进程，30 秒后服务会把它重新拉起——官方卸载器本身也是伪装的一部分。",
+        "tags": [
+          "误导",
+          "干扰"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_series",
+        "title": "串联前四案的暗线",
+        "source": "文件资源管理器 · 桌面备忘",
+        "text": "前四起案件都出现过 Kestrel Boost 的痕迹：备忘录、弹窗推广、破解更新器与同网段上报服务器。隼翼一直在收集新客户。",
+        "tags": [
+          "暗线",
+          "剧情"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_compare",
+        "title": "员工推荐的加速软件",
+        "source": "文件资源管理器 · 桌面",
+        "text": "苏航记录的加速软件对比显示，Kestrel Boost 以免费、一键提速和微软认证为卖点，诱导员工安装。",
+        "tags": [
+          "背景",
+          "干扰"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_doc1",
+        "title": "客户核心合同",
+        "source": "文件资源管理器 · 客户资料",
+        "text": "核心合同.docx 是客户公司的关键商业文件，正是 KestrelVault 计划的加密目标之一，必须完好保全。",
+        "tags": [
+          "客户数据"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_doc2",
+        "title": "客户财务备份",
+        "source": "文件资源管理器 · 客户资料",
+        "text": "财务备份.xlsx 同样是 KestrelVault 的加密目标，一旦被锁定将造成重大损失。",
+        "tags": [
+          "客户数据"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_service_log",
+        "title": "伪装服务安装日志",
+        "source": "事件日志 · Service Control Manager",
+        "text": "日志记录 Kestrel Security Core 服务于凌晨 02:00 安装并启动，二进制路径在 System32，发布者信息缺失。",
+        "tags": [
+          "日志",
+          "服务"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_task_log",
+        "title": "加密任务注册日志",
+        "source": "事件日志 · TaskScheduler",
+        "text": "计划任务 KestrelVault 在启动时执行 vault.exe --encrypt，日志证实它瞄准客户资料。",
+        "tags": [
+          "日志",
+          "计划任务"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_defender",
+        "title": "Defender 排除目录日志",
+        "source": "事件日志 · Windows Defender",
+        "text": "安装程序把 ProgramData/Kestrel 加入了 Defender 排除目录，解释了为什么杀毒软件一直没有报警。",
+        "tags": [
+          "日志",
+          "规避"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_install_log",
+        "title": "隼翼安装完成日志",
+        "source": "事件日志 · Software Installation",
+        "text": "2026-05-18 08:30，Kestrel Boost 2.4.1 通过官网安装包完成安装。",
+        "tags": [
+          "日志",
+          "来源"
+        ],
+        "is_key": false
+      },
+      {
+        "id": "c_k_net_log",
+        "title": "隐藏进程外联告警",
+        "source": "事件日志 · Network",
+        "text": "网络告警记录隐藏进程 KestrelCore.exe 与 103.94.185.42:443 持续通信。",
+        "tags": [
+          "日志",
+          "网络"
+        ],
+        "is_key": false
+      }
+    ],
+    "causes": [
+      {
+        "id": "cause_kestrel",
+        "label": "Kestrel Boost（隼翼加速）是伪装成优化工具的控制程序：隐藏主控进程 + 伪造安全服务 + 劫持启动项 + 加密任务，并回连 C2 服务器 103.94.185.42",
+        "description": "隼翼加速通过官网安装包植入，使用隐藏进程、System32 下的伪装服务、开机启动项与隐藏计划任务四重持久化，并计划在下次启动加密客户资料。",
+        "correct": true,
+        "required_clues": [
+          "c_k_core",
+          "c_k_service",
+          "c_k_startup",
+          "c_k_task",
+          "c_k_c2"
+        ]
+      },
+      {
+        "id": "cause_driver",
+        "label": "显卡或磁盘驱动故障导致异常重启",
+        "description": "硬件驱动老化。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_ransomware",
+        "label": "普通勒索病毒，与隼翼加速无关",
+        "description": "随机勒索软件感染。",
+        "correct": false,
+        "required_clues": []
+      },
+      {
+        "id": "cause_dns",
+        "label": "DNS 污染导致网络异常",
+        "description": "运营商 DNS 被污染。",
+        "correct": false,
+        "required_clues": []
+      }
+    ],
+    "repairs": [
+      {
+        "id": "rep_official_uninstall",
+        "name": "运行 Kestrel 官方卸载器",
+        "category": "治标方案 / 陷阱",
+        "description": "执行 ProgramData/Kestrel/卸载工具.exe。它只会结束 KestrelCore 进程，几十秒后服务会把主控重新拉起。",
+        "cost_coins": 0,
+        "duration_sec": 2,
+        "data_retention": 1.0,
+        "thoroughness": 0.15,
+        "risky": false,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "KestrelCore.exe"
+          }
+        ],
+        "warning": "这是隼翼设计的假卸载：持久化项与加密任务完全保留，重启后不仅复活，还会加密客户资料。"
+      },
+      {
+        "id": "rep_force_kill",
+        "name": "强制结束所有 Kestrel 进程",
+        "category": "不彻底方案",
+        "description": "同时结束 KestrelCore.exe、KestrelSvc.exe 与 KestrelVault.exe，但不处理服务、启动项、计划任务和程序文件。",
+        "cost_coins": 0,
+        "duration_sec": 2,
+        "data_retention": 1.0,
+        "thoroughness": 0.3,
+        "risky": false,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "KestrelCore.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "KestrelSvc.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "KestrelVault.exe"
+          }
+        ],
+        "warning": "重启后启动项、服务与 KestrelVault 计划任务会全部复活，并执行加密。"
+      },
+      {
+        "id": "rep_deep",
+        "name": "沙盒深度根除：清除四重持久化并抢救数据",
+        "category": "推荐方案",
+        "description": "结束三个 Kestrel 进程，禁用启动项、停止并禁用伪造服务、删除隐藏计划任务，隔离全部可执行文件、配置、安装包与伪装卸载器，备份并解密客户资料，彻底斩断回连。",
+        "cost_coins": 60,
+        "duration_sec": 6,
+        "data_retention": 1.0,
+        "thoroughness": 1.0,
+        "risky": false,
+        "steps": [
+          {
+            "op": "backup_file",
+            "target": "C:/Users/苏航/Documents/客户资料/核心合同.docx"
+          },
+          {
+            "op": "backup_file",
+            "target": "C:/Users/苏航/Documents/客户资料/财务备份.xlsx"
+          },
+          {
+            "op": "end_process",
+            "target": "KestrelCore.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "KestrelSvc.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "KestrelVault.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_kestrel"
+          },
+          {
+            "op": "disable_service",
+            "target": "KestrelCoreSvc"
+          },
+          {
+            "op": "delete_task",
+            "target": "t_kestrel"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/Kestrel/core.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/Kestrel/vault.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/Windows/System32/KestrelSvc.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/Kestrel/config.enc"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/Users/苏航/Downloads/KestrelBoost_Setup_v2.4.1.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/Kestrel/卸载工具.exe"
+          },
+          {
+            "op": "decrypt_files"
+          }
+        ],
+        "warning": ""
+      },
+      {
+        "id": "rep_reset",
+        "name": "一键恢复出厂设置",
+        "category": "危险方案",
+        "description": "重置系统盘能消除隼翼，但客户合同与财务备份也会被清空。",
+        "cost_coins": 0,
+        "duration_sec": 10,
+        "data_retention": 0.2,
+        "thoroughness": 1.0,
+        "risky": true,
+        "steps": [
+          {
+            "op": "end_process",
+            "target": "KestrelCore.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "KestrelSvc.exe"
+          },
+          {
+            "op": "end_process",
+            "target": "KestrelVault.exe"
+          },
+          {
+            "op": "disable_startup",
+            "target": "s_kestrel"
+          },
+          {
+            "op": "disable_service",
+            "target": "KestrelCoreSvc"
+          },
+          {
+            "op": "delete_task",
+            "target": "t_kestrel"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/Kestrel/core.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/ProgramData/Kestrel/vault.exe"
+          },
+          {
+            "op": "quarantine_file",
+            "target": "C:/Windows/System32/KestrelSvc.exe"
+          },
+          {
+            "op": "wipe_user_data"
+          }
+        ],
+        "warning": "将清空客户未备份的合同与财务备份等关键文件！"
+      }
+    ],
+    "verification": {
+      "reboot": true,
+      "checks": [
+        {
+          "id": "v_core",
+          "type": "process_absent",
+          "process": "KestrelCore.exe",
+          "label": "隼翼主控进程已清除",
+          "hint": "KestrelCore.exe 重启后仍然存在，说明持久化或程序文件未清除。"
+        },
+        {
+          "id": "v_svc_proc",
+          "type": "process_absent",
+          "process": "KestrelSvc.exe",
+          "label": "服务宿主进程已清除",
+          "hint": "KestrelSvc.exe 重启后仍在运行，伪造服务未真正停用。"
+        },
+        {
+          "id": "v_vault_proc",
+          "type": "process_absent",
+          "process": "KestrelVault.exe",
+          "label": "加密加载进程已清除",
+          "hint": "KestrelVault.exe 仍在运行，加密风险未解除。"
+        },
+        {
+          "id": "v_startup",
+          "type": "startup_disabled",
+          "item": "s_kestrel",
+          "label": "隼翼启动项已禁用",
+          "hint": "重启后启动项会继续拉起 KestrelCore.exe。"
+        },
+        {
+          "id": "v_service",
+          "type": "service_absent",
+          "service": "KestrelCoreSvc",
+          "label": "伪造安全服务已停止",
+          "hint": "Kestrel Security Core 仍在运行，会守护并重启隼翼进程。"
+        },
+        {
+          "id": "v_task",
+          "type": "task_disabled",
+          "task": "t_kestrel",
+          "label": "加密计划任务已删除",
+          "hint": "KestrelVault 计划任务仍启用，将在启动时加密客户资料。"
+        },
+        {
+          "id": "v_bad_conn",
+          "type": "bad_connection_absent",
+          "label": "C2 异常外联已断开",
+          "hint": "仍存在指向 C2 服务器的异常连接。"
+        },
+        {
+          "id": "v_encrypted",
+          "type": "no_encrypted_files",
+          "label": "客户资料未被加密锁定",
+          "hint": "仍有客户文件处于加密状态，请执行数据抢救 / 解密步骤。"
+        },
+        {
+          "id": "v_doc1",
+          "type": "file_exists",
+          "path": "C:/Users/苏航/Documents/客户资料/核心合同.docx",
+          "label": "客户核心合同完好",
+          "hint": "客户合同丢失！请重新开始本案，或在操作前先备份。"
+        },
+        {
+          "id": "v_doc2",
+          "type": "file_exists",
+          "path": "C:/Users/苏航/Documents/客户资料/财务备份.xlsx",
+          "label": "客户财务备份完好",
+          "hint": "客户财务备份丢失！请重新开始本案，或在操作前先备份。"
+        },
+        {
+          "id": "v_security",
+          "type": "security_at_least",
+          "value": 90,
+          "label": "系统安全评分达标",
+          "hint": "仍有隼翼相关残留项。"
+        }
+      ]
+    }
+  }
+]

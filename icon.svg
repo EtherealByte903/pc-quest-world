@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081824"/>
+      <stop offset="1" stop-color="#041018"/>
+    </linearGradient>
+    <linearGradient id="cy" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#37e0d8"/>
+      <stop offset="1" stop-color="#8cf7a8"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)"/>
+  <path d="M84 150h344v214H84z" fill="none" stroke="#37e0d8" stroke-width="16" rx="20"/>
+  <rect x="112" y="178" width="288" height="158" rx="10" fill="#0d2833"/>
+  <path d="M188 390h136l22 42H166z" fill="#37e0d8"/>
+  <path d="M184 268l38-42 38 42 32-66 46 66" fill="none" stroke="url(#cy)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="392" cy="114" r="26" fill="#ffb347"/>
+  <circle cx="392" cy="114" r="10" fill="#071018"/>
+  <text x="256" y="480" text-anchor="middle" font-family="Consolas,monospace" font-size="44" font-weight="700" fill="#d6e6f0" letter-spacing="4">PC QUEST</text>
+</svg>

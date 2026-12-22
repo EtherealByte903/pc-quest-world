@@ -1,0 +1,20 @@
+{
+  "name": "PC QUEST · 故障群岛",
+  "short_name": "PC QUEST",
+  "description": "在虚拟沙盒中调查电脑故障、收集线索、修复系统并提交你的诊断。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#162629",
+  "theme_color": "#162629",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
