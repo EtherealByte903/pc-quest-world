@@ -1767,6 +1767,20 @@ async function handleAction(action, el) {
     startCase(id || state.selectedCaseId);
     return;
   }
+  // Settlement navigation remains available after finalizeCase ends the session.
+  if (action === "settle-next" || action === "settle-replay") {
+    startCase(id);
+    return;
+  }
+  if (action === "settle-cases") {
+    state.screen = "cases";
+    render();
+    return;
+  }
+  if (action === "reload-page") {
+    window.location.reload();
+    return;
+  }
   if (action === "desktop-back") return confirmLeaveCase();
   if (action === "panel-tab") {
     state.panelTab = id;
@@ -2106,22 +2120,6 @@ async function handleAction(action, el) {
   if (action === "verify-settle") {
     finalizeCase();
     return;
-  }
-  if (action === "settle-next") {
-    startCase(id);
-    return;
-  }
-  if (action === "settle-replay") {
-    startCase(id);
-    return;
-  }
-  if (action === "settle-cases") {
-    state.screen = "cases";
-    render();
-    return;
-  }
-  if (action === "reload-page") {
-    window.location.reload();
   }
 }
 

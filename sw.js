@@ -1,5 +1,5 @@
 /* PC QUEST web edition - minimal offline shell */
-const CACHE = "pc-quest-shell-v5";
+const CACHE = "pc-quest-shell-v6";
 const ASSETS = [
   "./",
   "./index.html",
